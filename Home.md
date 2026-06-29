@@ -9,6 +9,7 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 ### 1. Getting Started
 * **[Directory Tree Standards](Directory-Tree-Standards)** – Where to place git repository, other software dependencies and data.
 * **[Repository Setup & Cloning](Getting-Started-&-Cloning)** – How to clone the code and standard branch policies.
+* **[Onboard Git Shift Workflow](Onboard-Git-Shift-Workflow)** - Suggested git workflow routine for at sea
 
 ### 2. Environment & Configuration
 * **[At-Home & Local Setup](At-Home-&-Local-Setup)** – Setting up MATLAB and finding documentation path baselines.
