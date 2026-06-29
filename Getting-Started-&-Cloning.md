@@ -77,6 +77,6 @@ Make sure you also clone and download the external dependencies required by `m_m
 ---
 ## 🚢 Onboard Processing Workflow (Crucial)
 
-* **Offline Copy**: You must take a full physical copy of your specific cruise branch onto the ship's local directory layout (e.g., `osnap/exec/$cruise/`). Do not rely on an active internet connection at sea.
+* **Offline Copy**: We highly recommend to take a full physical copy of your specific cruise branch onto the ship, including a copy of all dependencies. Do not rely on an active internet connection at sea.
 * **Syncing Back**: Once you return to shore or gain a stable internet connection, push your changes back to the remote repository. 
 * **Pull Requests**: Raise a Pull Request to merge your cruise branch into `main` directly after the cruise for vital on-ship hotfixes, and a final one after land-based sensor calibrations are frozen.
