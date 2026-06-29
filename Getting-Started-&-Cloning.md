@@ -77,6 +77,9 @@ Make sure you also clone and download the external dependencies required by `m_m
 ---
 ## 🚢 Onboard Processing Workflow (Crucial)
 
-* **Offline Copy**: We highly recommend to take a full physical copy of your specific cruise branch onto the ship, including a copy of all dependencies. Do not rely on an active internet connection at sea.
+* **Offline Copy**: We highly recommend taking a full physical copy of your specific cruise branch onto the ship, including a copy of all dependencies. Do not rely on an active internet connection at sea.
 * **Syncing Back**: Once you return to shore or gain a stable internet connection, push your changes back to the remote repository. 
-* **Pull Requests**: Raise a Pull Request to merge your cruise branch into `main` directly after the cruise for vital on-ship hotfixes, and a final one after land-based sensor calibrations are frozen.
+* **Pull Requests**: Raise a Pull Request to merge your cruise branch into `main` directly after the cruise for vital on-ship hotfixes, and a final one after land-based sensor calibrations are completed. 
+  * *⚠️ Note for OSNAP users: In practice, separate `<cruise>-noc-proc` and `<cruise>-sams-proc` branches may exist if moorings are being calibrated simultaneously by different institutions. In this case ensure, all relevant changes are fed back into the main branch via pull requests.*
+* **Create Release/DOI**: For the final calibrated data, create a repository release. Ensure the repository is linked to Zenodo to trigger automatic DOI generation, and provide this code DOI to BODC when submitting the data.
+
