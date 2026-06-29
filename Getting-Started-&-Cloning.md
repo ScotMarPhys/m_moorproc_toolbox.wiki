@@ -86,5 +86,5 @@ Please see the [Onboard Git Shift Workflow](Onboard-Git-Shift-Workflow) page for
 * **Syncing Back**: Once you return to shore or gain a stable internet connection, push your changes back to the remote repository. 
 * **Pull Requests**: Raise a Pull Request to merge your cruise branch into `main` directly after the cruise for vital on-ship hotfixes, and a final one after land-based sensor calibrations are completed. 
   * *⚠️ Note for OSNAP users: In practice, separate `<cruise>-noc-proc` and `<cruise>-sams-proc` branches may exist if moorings are being calibrated simultaneously by different institutions. In this case ensure, all relevant changes are fed back into the main branch via pull requests.*
-* **Create Release/DOI**: For the final calibrated data, create a repository release. Ensure the repository is linked to Zenodo to trigger automatic DOI generation, and provide this code DOI to BODC when submitting the data.
+* **Create Release/DOI**: For the final calibrated data, create a repository release. Ensure the repository is linked to Zenodo before you create the release to trigger automatic DOI generation, and provide this code DOI to BODC when submitting the data.
 
