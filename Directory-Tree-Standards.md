@@ -103,15 +103,14 @@ projects/
 │   │       ├── microcat_cal_dip/
 │   │       │   └── cast<cast>/             # Raw data from specific CTD alignment dips
 │   │       ├── nor/    [or nortek/]        # Unprocessed Nortek files
-│   │       │   └── <moor>_filenames.txt    # Tracking list of source files
+│   │       │   └── <moor>_filenames.txt    # Tracking list of source files %not sure if we need this
 │   │       ├── seagauge/                   # Raw bottom pressure recorder files
-│   │       │   └── <moor>_<file>_data.tid
 │   │       ├── adcp/   [or adp/]           # Raw Acoustic Doppler Current Profiler files (RDI)
 │   │       └── adcp_S55/                   # Raw specialized ADCP files (Signature S55 ADCP)
 │   │
 │   ├── proc/                               # Primary mooring processing pipeline by deployment
 │   │   └── <moor>/                         # Mooring deployment ID (e.g., ebh3_15_2022)
-│   │       ├── <moor>info.dat              # Metadata anchor file for the deployment
+│   │       ├── <moor>info.dat              # [INPUT] Metadata anchor file for the deployment
 │   │       ├── microcat/                   # Stage 1-3 Microcat outputs
 │   │       │   ├── stage1_log
 │   │       │   ├── stage2_log_<moor>.log
@@ -140,7 +139,7 @@ projects/
 │   └── proc_calib/                         # Inter-calibration data paths with CTD
 │       └── <cruise>/
 │           └── cal_dip/
-│               ├── cast<cast>info.dat      # Calibration information criteria
+│               ├── cast<cast>info.dat      # [INPUT] Calibration information criteria
 │               └── microcat/
 │                   └── cast<cast>/         # Outputs for calibration matching
 │                       ├── microcat2rodb.log
