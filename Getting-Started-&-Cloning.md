@@ -11,7 +11,7 @@ You can clone the repository to your local computer using one of the two methods
 ### Method A: HTTPS (Recommended for daily laptop work)
 This method handles authentication automatically via your web browser.
 ```bash
-git clone https://github.com
+git clone git@github.com:ScotMarPhys/m_moorproc_toolbox.git
 ```
 
 ### Method B: SSH (Requires a configured public SSH key)
@@ -20,7 +20,7 @@ git clone git@github.com:ScotMarPhys/m_moorproc_toolbox.git
 ```
 
 ### Method C: Zip Download (Without Git)
-If you do not have Git installed, click the green **Code** button on GitHub and select **Download ZIP**. 
+If you do not have Git installed, click the green **Code** button on GitHub and select **Download ZIP**.
 *⚠️ Note: Ensure you select the correct branch on the GitHub web interface *before* downloading the zip file.*
 
 ---
