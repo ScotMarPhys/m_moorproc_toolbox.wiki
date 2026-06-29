@@ -16,6 +16,19 @@ By default, you can only make changes within your user-specific repository. Foll
 
 ---
 
+## 📁 Data Manager Only: Configuring a Local Folder as Git 'origin'
+
+Run this command from inside a local working repository to point the users `origin` to the central folder:
+
+```diff
+# Point to a folder on the same computer or local network server
+-git remote set-url origin "path_to_primary_workstation_gitrepo/m_moorproc_toolbox.git"
+# Check your current origin path
+git remote -v
+```
+
+---
+
 ## ⏱️ 1. At the Beginning of a Shift 
 
 Pull the latest verified cruise changes from the primary server repository into your personal local repository before running or editing any scripts.
