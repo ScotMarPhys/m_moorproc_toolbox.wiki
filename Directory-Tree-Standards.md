@@ -62,6 +62,97 @@ projects/
         ├── proc_calib/                 # Calibrated mooring data
         └── raw/                        # Raw, unedited mooring data
 ```
+<details>
+<summary><b>Click here for a more detailed directory tree</b></summary>
+
+### More detailed directory tree:
+
+```text
+<basedir>/                                  # Top-level prefix data directory to 'osnap' or 'rapid' folder (MOORPROC_G.basedir)
+├── cruises/
+│   └── <cruise>/                           # Cruise folder (e.g., dy174)
+│       ├── backup_logs/                    # suggested folder to store backup logs
+│       ├── hydro_logsheets/                # suggested folder to store templates/scans of hydro logsheets
+│       ├── mooring_logsheets/              # suggested folder to store templates/scans of mooring logsheets
+│       ├── data/                           # ship-mounted data
+│       │   └── ctd/                        # Contains 1 Hz/processed CTD data (MOORPROC_G.ctddatadir)
+│       │       ├── ctd_<cruise_ctd>_<cast>_psal.nc
+│       │       ├── ctd_<cruise>_<cast>_1hz.nc
+│       │       └── ASCII_FILES/            # Text exports for calibrations
+│       │           ├── <CRUISE>_CTD_<cast>.cnv  /  <CRUISE>_CTD<cast>.cnv
+│       │           └── <CRUISE>_CTD_<cast>.ros  /  <CRUISE>_CTD<cast>.ros
+│       └── report_tables/                  # Mooring processing reports and visuals (MOORPROC_G.reportdir)
+│           └── datareports/
+│               ├── figs/
+│               │   ├── caldip/
+│               │   │   ├── <cast>/         # Stage 1 caldip plots
+│               │   │   └── microcat_check_cast_<cast>_plot  # Stage 2 plots
+│               │   └── <moor>/             # Instrument plots mapped by mooring deployment name
+│               ├── stats/
+│                   └── microcat_check<cast>.log
+│               └── moor_positions/           # Needed for trilateration (/code/ops/triangulation/Anchor_seabed_triang.m)
+│                   ├── targets_<cruise>.txt  # [OPTIONAL INPUT] Target lat/lon as decimal degree N/E, format: {moor} {lat} {lon}
+│                   ├── <moor>_times.txt      # [MANDATORY INPUT] Format: YYYY MM DD HH MM SS range depth
+│                   └── <moor>_triangle.txt   # [OUTPUT SUMMARY] Generated triangulation coordinates
+│
+├── moorings/                               # Main mooring dataset root (MOORPROC_G.moordatadir)
+│   ├── raw/                                # Raw instrument downloads segregated by cruise
+│   │   └── <cruise>/
+│   │       ├── clock_offset.dat            # Shared offset records
+│   │       ├── microcat/                   # Unprocessed Microcat records
+│   │       ├── microcat_cal_dip/
+│   │       │   └── cast<cast>/             # Raw data from specific CTD alignment dips
+│   │       ├── nor/    [or nortek/]        # Unprocessed Nortek files
+│   │       │   └── <moor>_filenames.txt    # Tracking list of source files
+│   │       ├── seagauge/                   # Raw bottom pressure recorder files
+│   │       │   └── <moor>_<file>_data.tid
+│   │       ├── adcp/   [or adp/]           # Raw Acoustic Doppler Current Profiler files (RDI)
+│   │       └── adcp_S55/                   # Raw specialized ADCP files (Signature S55 ADCP)
+│   │
+│   ├── proc/                               # Primary mooring processing pipeline by deployment
+│   │   └── <moor>/                         # Mooring deployment ID (e.g., ebh3_15_2022)
+│   │       ├── <moor>info.dat              # Metadata anchor file for the deployment
+│   │       ├── microcat/                   # Stage 1-3 Microcat outputs
+│   │       │   ├── stage1_log
+│   │       │   ├── stage2_log_<moor>.log
+│   │       │   ├── <moor>_<file>.raw
+│   │       │   ├── <moor>_<file>.use
+│   │       │   └── <moor>_<file>.microcat
+│   │       ├── nor/                        # Stage 1-3 Nortek velocity outputs
+│   │       │   ├── <moor>_Nortek_stage1.log
+│   │       │   ├── stage2_log_Nortek_<moor>
+│   │       │   ├── <moor>_<file>.raw / .use / .edt / .edt.log
+│   │       │   ├── <moor>_<file>.highedt / .highedt.log
+│   │       │   └── <moor>_<file>.lowedt / .lowedt.log
+│   │       ├── seagauge/                   # Stage 1 BPR outputs
+│   │       │   ├── <moor>_seaguard_stage1.log
+│   │       │   └── <moor>_<file>.raw
+│   │       ├── adcp/                       # Stage 1-3 ADCP gridded bin files
+│   │       │   ├── <moor>_ADCP_stage1.log / stage2.log
+│   │       │   ├── <moor>_<file>_bin<no>.raw
+│   │       │   ├── <moor>_<file>_bin<no>.use
+│   │       │   └── <moor>_<file>_bin<no>.edt / .highedt / .lowedt (with logs)
+│   │       └── adcp_S55/                   # NetCDF pipeline files for S55 systems
+│   │           ├── <moor>_ADCP_stage1.log / stage2.log
+│   │           ├── <moor>_<file>_stage1.nc
+│   │           └── <moor>_<file>_stage2.nc
+│   │
+│   └── proc_calib/                         # Inter-calibration data paths with CTD
+│       └── <cruise>/
+│           └── cal_dip/
+│               ├── cast<cast>info.dat      # Calibration information criteria
+│               └── microcat/
+│                   └── cast<cast>/         # Outputs for calibration matching
+│                       ├── microcat2rodb.log
+│                       ├── cast<cast>_<file>.raw
+│                       └── cast<cast>_      # Prefix target for mapping coefficient files
+│
+└── external                                    # data products used for ADCP calibration
+    ├── scotia/                                 # Sister project directory referenced by ADCP S55 processing
+        └── SCOTIA_monthly_clim_V8.nc           # Background climatology matrix
+```
+
+</details>
 
 ---
 
