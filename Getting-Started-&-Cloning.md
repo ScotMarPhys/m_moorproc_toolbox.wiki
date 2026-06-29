@@ -69,8 +69,8 @@ git push -u origin dy214
 Make sure you also clone and download the external dependencies required by `m_moorproc_toolbox`.  See the [Directory Tree Standards](Directory-Tree-Standards) page for our suggested workspace structure.
 
 * **ocp_hydro_matlab** (Git Repository): Clone the [NOC-OCP/ocp_hydro_matlab repository](https://github.com/NOC-OCP/ocp_hydro_matlab) directly into your `programs/repos_github` folder.
-* **GSW Oceanographic Toolbox**: Download the latest TEOS-10 library from the [official Gibbs SeaWater Software page](https://www.teos-10.org/software.htm) into your `programs/others`.
-* **m_map Layout Library**: Download the mapping tools from the [NOAA AOML m_map distribution site](https://www.aoml.noaa.gov/ftp/phod/hooper/CTDCAL/Jay_toolbox/m_map/map.html) into your `programs/others`..
+* **GSW Oceanographic Toolbox**: Download the latest TEOS-10 library from the [official Gibbs SeaWater Software page](https://www.teos-10.org/software.htm) into your `programs/others` folder.
+* **m_map Layout Library**: Download the mapping tools from the [NOAA AOML m_map distribution site](https://www.aoml.noaa.gov/ftp/phod/hooper/CTDCAL/Jay_toolbox/m_map/map.html) into your `programs/others` folder.
 
 *`TODO: create full list of dependencies`*
 
