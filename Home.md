@@ -7,7 +7,7 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 ## 🗺️ Wiki Navigation
 
 ### 1. Getting Started
-* **[Directory Tree Standards](Directory-Tree-Standards)** – Where to place raw data, metadata, and calibration coefficients.
+* **[Directory Tree Standards](Directory-Tree-Standards)** – Where to place git repository, other software dependencies and data.
 * **[Repository Setup & Cloning](Getting-Started-&-Cloning)** – How to clone the code and standard branch policies.
 
 ### 2. Environment & Configuration
