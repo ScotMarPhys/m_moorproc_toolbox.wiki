@@ -75,9 +75,14 @@ Make sure you also clone and download the external dependencies required by `m_m
 *`TODO: create full list of dependencies`*
 
 ---
-## 🚢 Onboard Processing Workflow (Crucial)
+## 🚢 Onboard Processing Workflow 
 
 * **Offline Copy**: We highly recommend taking a full physical copy of your specific cruise branch onto the ship, including a copy of all dependencies. Do not rely on an active internet connection at sea.
+
+Please see the [Onboard Git Shift Workflow](Onboard-Git-Shift-Workflow) page for our suggested standard git routine when working with local user repositories on a shared workstation at sea.
+
+---
+## 🏠 Back On Shore Processing Workflow 
 * **Syncing Back**: Once you return to shore or gain a stable internet connection, push your changes back to the remote repository. 
 * **Pull Requests**: Raise a Pull Request to merge your cruise branch into `main` directly after the cruise for vital on-ship hotfixes, and a final one after land-based sensor calibrations are completed. 
   * *⚠️ Note for OSNAP users: In practice, separate `<cruise>-noc-proc` and `<cruise>-sams-proc` branches may exist if moorings are being calibrated simultaneously by different institutions. In this case ensure, all relevant changes are fed back into the main branch via pull requests.*
