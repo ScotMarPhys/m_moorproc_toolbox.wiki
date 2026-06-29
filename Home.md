@@ -6,13 +6,12 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 
 ## 🗺️ Wiki Navigation
 
-### 1. Getting Started & Directory Layout
-* **[Repository Setup & Cloning](Getting-Started-&-Cloning)** – How to clone the code and standard branch policies.
+### 1. Getting Started
 * **[Directory Tree Standards](Directory-Tree-Standards)** – Where to place raw data, metadata, and calibration coefficients.
+* **[Repository Setup & Cloning](Getting-Started-&-Cloning)** – How to clone the code and standard branch policies.
 
 ### 2. Environment & Configuration
 * **[At-Home & Local Setup](At-Home-&-Local-Setup)** – Setting up MATLAB and finding documentation path baselines.
-* **[Metadata & Calibration Coefficients](Metadata-&-Calibration-Coefficients)** – Configuring files inside `metadata/cal_coef/`.
 
 ### 3. Processing Pipelines
 * **[Moored MicroCAT Pipeline](Moored-MicroCAT-Pipeline)** – Processing autonomous, long-term moored instrument strings.
