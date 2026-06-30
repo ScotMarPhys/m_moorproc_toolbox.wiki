@@ -1,4 +1,4 @@
-### [[Wiki Navigation]]
+### [Wiki Navigation](_Sidebar)
 
 #### 1. Getting Started
 * [[Directory Tree Standards]]
