@@ -18,7 +18,7 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 
 #### 3. Metadata Configuration & Inputs
 * [[At-Sea Metadata Files]] – Caldips, mooring info, and anchor triangulation files.
-* [[Delayed-Time Metadata Calibration Entries]] – Mooring names, cruise IDs, and instrument deployment depths.
+* [[Delayed-Time Metadata Files]] – Mooring names, cruise IDs, and instrument deployment depths.
 
 ### 4. At Sea Processing 
 * **[Lowered MicroCAT & Calibration Dips](Lowered-MicroCAT-&-Calibration-Dips)** – Instrument calibration checks before and after mooring deployment.
