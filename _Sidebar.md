@@ -2,7 +2,7 @@
 
 #### 1. Getting Started
 * [[Directory Tree Standards]] – Where to place git repository, other software dependencies and data.
-* [[Repository Setup & Cloning]] – How to clone the code and standard branch policies.
+* [[Git Repository Setup & Cloning]] – How to clone the code and standard branch policies.
 * [[Onboard Git Shift Workflow]] – Suggested git workflow routine for at sea.
 
 #### 2. Matlab Setup
