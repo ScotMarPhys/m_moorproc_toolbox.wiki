@@ -20,7 +20,7 @@ Ubuntu/home/$User_name:>> cdwd
 /data/link_to_pstar_primary>> matlab&
 ```
 
-In the MATLAB prompt, you will be asked to choose between LADCP, moored, or CTD/underway processing. Select the option for moored processing:
+In the MATLAB prompt, you will be asked to choose between LADCP, moored, or CTD/underway processing. Enter 2 to select the option for moored processing:
 
 ```matlab
 tunning sea startup
