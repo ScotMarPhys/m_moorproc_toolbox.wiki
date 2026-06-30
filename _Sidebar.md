@@ -1,18 +1,18 @@
 ### [[Wiki Navigation]]
 
 #### 1. Getting Started
-* [[Directory Tree Standards]] – Where to place git repository, other software dependencies and data.
-* [[Git Repository Setup & Cloning]] – How to clone the code and standard branch policies.
-* [[Onboard Git Shift Workflow]] – Suggested git workflow routine for at sea.
+* [[Directory Tree Standards]]
+* [[Git Repository Setup & Cloning]] 
+* [[Onboard Git Shift Workflow]]
 
 #### 2. Matlab Setup
-* [[At-Home & Local Setup]] – Setting up MATLAB without using MEXEC.
+* [[At-Home & Local Setup]] 
 
 #### 3. At Sea Processing 
-* [[Moored MicroCAT]] – Processing stage 1 and 2.
-* [[Lowered MicroCAT & Calibration Dips]] – Instrument calibration checks before and after mooring deployment.
-* [[Moored current meters]] – Processing stage 1 and 2.
-* [[Moored ADCP (RDI)]] – Processing stage 1 and 2. 
-* [[Moored ADCP (Signature 55)]] – Processing stage 1 and 2. 
+* [[Moored MicroCAT]]
+* [[Lowered MicroCAT & Calibration Dips]] 
+* [[Moored current meters]] 
+* [[Moored ADCP (RDI)]]  
+* [[Moored ADCP (Signature 55)]]
 
 #### 4. Delayed time Processing 
