@@ -7,6 +7,7 @@
 
 #### 2. Matlab Setup
 * [[At-Home & Local Setup]] 
+* [[At-Sea Setup]] 
 
 #### 3. At Sea Processing 
 * [[Lowered MicroCAT & Calibration Dips]] 
