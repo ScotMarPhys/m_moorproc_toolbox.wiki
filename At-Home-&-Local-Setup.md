@@ -1,28 +1,43 @@
 # 🏠 At Home & Local Setup
 This guide explains how to configure MATLAB to use the `m_moorproc_toolbox`. 
 
-Please ensure you have downloaded `m_moorproc_toolbox` and all required dependencies by following the steps in [Getting Started & Cloning](Getting-Started-&-Cloning).
+> 📌 **Prerequisites**
+> Please ensure you have downloaded `m_moorproc_toolbox` and all required dependencies by following the steps in [Getting Started & Cloning](Getting-Started-&-Cloning).
 
-There is also an option to include `mexec` in the configuration. This is required for at-sea data processing using the `ocp_hydro_matlab` toolbox. However, that specific configuration is not covered here.
+> 💡 **Note on MEXEC**
+> There is an option to include `mexec` in the configuration for at-sea data processing using the `ocp_hydro_matlab` toolbox. However, that specific configuration is not covered here.
 
 ```diff
 - Add link to were to find setting up m_moorproc_toolbox and ocp_hydro_matalb using mexec
 ```
 
-To demonstrate the setup process, a data snippet from a real cruise is used here within a fictional scenario: Cruise DY174 acting as an OSNAP cruise in 2024. This context is used for demonstration purposes only.
+---
 
-## Copy and edit the startup file template outside of the Git repository
-Assuming you are currently in the directory containing `m_moorproc_toolbox`, copy `exampleofstartupfile.m` from `m_moorproc_toolbox/Documents/` and rename it using the following command:
+### 🚢 The Demonstration Scenario
+To demonstrate the setup process, a data snippet from a real cruise is used here within a fictional scenario: **Cruise DY174 acting as an OSNAP cruise in 2024**. This context is used for demonstration purposes only.
+
+---
+
+## 🛠️ Step-by-Step Configuration
+
+### Step 1: Copy the startup file template
+Always keep your custom startup file outside of the Git repository so updates do not overwrite your work. 
+
+Assuming you are currently in the directory containing `m_moorproc_toolbox`, run the following command to copy and rename the template:
+
 ```bash
 cp ./m_moorproc_toolbox/Documents/exampleofstartupfile.m ./m_moorproc_startupfile_dy174_at_home.m
 ```
 
-In this example, the configuration is tailored to process data from cruise DY174 on a personal laptop. You can choose to save `exampleofstartupfile.m` as `startup.m` and add it to your MATLAB path. This will automatically initialise `m_moorproc_toolbox` every time you open MATLAB, as described [here](https://mathworks.com).
+### Step 2: Customise your paths
+Open the newly created file (`m_moorproc_startupfile_dy174_at_home.m`) in MATLAB or your preferred text editor. 
 
-The startup file allows you to define local file paths and cruise-specific settings, which are then passed into `moor_setup.m`. Open this file in MATLAB or your preferred text editor to make changes.
+Modify the configuration lines to match your local setup. 
 
-For this specific setup, `m_moorproc_startupfile_dy174_at_home.m` was modified to match the local directory structure. Only the first 27 lines, which require editing, are shown below:
+<details>
+<summary><b>Click here to view `m_moorproc_startupfile_dy174_at_home.m`, only the first 27 lines require editing:</b></summary>
 
+#### First 27 lines of `m_moorproc_startupfile_dy174_at_home.m`:
 ```matlab
 %This is the Matlab startup file for processing hydro and/or RAPID and/or OSNAP (etc.) mooring data at sea
 
@@ -52,8 +67,19 @@ addpath(genpath(fullfile(progdir,'../others'))) % gsw library, m_map, etc
 
 %%% end of editing %%%
 ```
+</details>
 
-Next, run the script manually in MATLAB. The script will prompt you for any missing information. If the default directories do not exist, it will ask you to specify the locations for `ctddatadir`, `reportdir`, and `moordatadir` (refer to the [Suggested Data Directory Tree - At Sea](Directory-Tree-Standards#-suggested-data-directory-tree--at-sea) guide for further details):
+
+> 🌟 **Pro-Tip for Automation**
+> You can choose to save `exampleofstartupfile.m` as `startup.m` and add it to your core MATLAB path. This will automatically initialise `m_moorproc_toolbox` every time you open MATLAB, as described [here](https://mathworks.com).
+
+### Step 3: Run the initialisation script
+Run the script manually in the MATLAB Command Window. 
+
+The script will prompt you for any missing information. If the default directories do not exist, it will ask you to specify locations for the following paths (refer to the [Suggested Data Directory Tree - At Sea](Directory-Tree-Standards#-suggested-data-directory-tree--at-sea) guide for further details):
+* `ctddatadir`
+* `reportdir`
+* `moordatadir`
 
 ```matlab
 >> m_moorproc_startupfile_dy174_at_home.m
