@@ -15,8 +15,8 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 * **[At-Home & Local Setup](At-Home-&-Local-Setup)** – Setting up MATLAB without using MEXEC.
 
 ### 3. At Sea Processing 
-* **[Moored MicroCAT](Moored-MicroCAT)** – Processing stage 1 and 2.
 * **[Lowered MicroCAT & Calibration Dips](Lowered-MicroCAT-&-Calibration-Dips)** – Instrument calibration checks before and after mooring deployment.
+* **[Moored MicroCAT](Moored-MicroCAT)** – Processing stage 1 and 2.
 * **[Moored current meters](Moored-current-meters)** – Processing stage 1 and 2.
 * **[Moored ADCP (RDI)](Moored-ADCP-(RDI))** – Processing stage 1 and 2. 
 * **[Moored ADCP (Signature 55)](Moored-ADCP-(Signature-55))** – Processing stage 1 and 2. 
