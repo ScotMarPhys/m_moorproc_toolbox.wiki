@@ -1,6 +1,6 @@
 ### [Wiki Navigation](_Sidebar)
 
-*[[Home]]
+[[Home]]
 
 #### 1. Getting Started
 * [[Directory Tree Standards]]
