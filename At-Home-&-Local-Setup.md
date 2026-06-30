@@ -1,11 +1,11 @@
 # 🏠 At Home & Local Setup
 This guide explains how to configure MATLAB to use the `m_moorproc_toolbox`. 
 
-> 📌 **Prerequisites**
-Please ensure you have downloaded `m_moorproc_toolbox` and all required dependencies by following the steps in [Getting Started & Cloning](Getting-Started-&-Cloning).
+> 📌 **Prerequisites**<br>
+>Please ensure you have downloaded `m_moorproc_toolbox` and all required dependencies by following the steps in [Getting Started & Cloning](Getting-Started-&-Cloning).
 
-> 💡 **Note on MEXEC**
-There is an option to include `mexec` in the configuration for at-sea data processing using the `ocp_hydro_matlab` toolbox. However, that specific configuration is not covered here. How `m_moorproc_toolbox` is used on a NOC-OCP server is described in [At-Sea-Setup](At-Sea-Setup).
+> 💡 **Note on MEXEC & Dependencies**<br>
+> This local guide requires you to manually configure your MATLAB paths and dependencies. If you are working at sea on a NOC-OCP server, these paths, the `ocp_hydro_matlab` toolbox, and `MEXEC` are all initialised automatically when you launch MATLAB. To see how to access this automated system, refer to the [At-Sea Setup](At-Sea-Setup) guide.
 
 ---
 
