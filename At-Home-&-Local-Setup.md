@@ -1,10 +1,9 @@
-Here we go trough how to set up Matlab m_moorproc_toolbox. 
+# 🏠 At Home & Local Setup
+Here we go trough how to set up Matlab to use `m_moorproc_toolbox`. 
 
-Please ensure you download m_moorproc_toolbox and all dependencies as described in [Getting Started & Cloning](Getting-Started-&-Cloning).
+Please ensure you download `m_moorproc_toolbox` and all dependencies as described in [Getting Started & Cloning](Getting-Started-&-Cloning).
 
 There is an option to set it up including mexec, which is done for atsea data processing using the ocp_hydro_matlab toolbox. However, this is not cover here.
-
-## 🏠 At Home & Local Setup
 
 ```diff
 - Add link to were to find setting up m_moorproc_toolbox and ocp_hydro_matalb using mexec
