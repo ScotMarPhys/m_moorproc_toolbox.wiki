@@ -1,22 +1,26 @@
 # 🌊 At-Sea Setup
 
-At Sea, when using a NOC-OCP server, m_moorproc_toolbox will be set up using MEXEC. 
+At sea, when using a NOC-OCP server, `m_moorproc_toolbox` will be configured using MEXEC. 
 
-If you do not want to use MEXEC at sea, follow [At Home & Local Setup](At-Home-&-Local-Setup)
+If you do not wish to use MEXEC while at sea, please follow the [At Home & Local Setup](At-Home-&-Local-Setup) guide.
+
+## Setup MATLAB using MEXEC
 
 ```diff
 - Add details how to setup m_moorproc_toolbox using MEXEC
 ```
 
-Login to ship-server as instructed at the befinning of the cruise.
+## Using the NOC-OCP server for data processing
+Log in to the ship server as instructed at the beginning of the cruise.
+
 ```bash
-Ubuntu/home/$User_name:>>
-# Change to work directory: "/data/pstar/"
->> cdwd
+# Change to work directory: "/data/pstar/" or "/data/link_to_pstar_primary"
+Ubuntu/home/$User_name:>> cdwd
 # Start matlab, setup will run automatically
->> matlab&
+/data/link_to_pstar_primary>> matlab&
 ```
-In the Matlab prombt you will have to choose between LADCP, moored or CTD/underway processing. Choose moored:
+
+In the MATLAB prompt, you will be asked to choose between LADCP, moored, or CTD/underway processing. Select the option for moored processing:
 
 ```matlab
 tunning sea startup
