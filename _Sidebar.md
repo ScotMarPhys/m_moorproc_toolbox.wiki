@@ -11,7 +11,6 @@
 #### 3. At Sea Processing 
 * [[Lowered MicroCAT & Calibration Dips]] 
 * [[Moored MicroCAT]]
-* [[Lowered MicroCAT & Calibration Dips]] 
 * [[Moored current meters]] 
 * [[Moored ADCP (RDI)]]  
 * [[Moored ADCP (Signature 55)]]
