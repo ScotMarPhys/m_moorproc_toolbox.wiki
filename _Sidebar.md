@@ -9,6 +9,7 @@
 * [[At-Home & Local Setup]] 
 
 #### 3. At Sea Processing 
+* [[Lowered MicroCAT & Calibration Dips]] 
 * [[Moored MicroCAT]]
 * [[Lowered MicroCAT & Calibration Dips]] 
 * [[Moored current meters]] 
