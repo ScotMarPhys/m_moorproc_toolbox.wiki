@@ -13,14 +13,23 @@ If you do not wish to use MEXEC while at sea, please follow the [At Home & Local
 ## Using the NOC-OCP server for data processing
 Log in to the ship server as instructed at the beginning of the cruise.
 
+### 💻 In the Bash Terminal
+
 ```bash
-# Change to work directory: "/data/pstar/" or "/data/link_to_pstar_primary"
-Ubuntu/home/$User_name:>> cdwd
-# Start matlab, setup will run automatically
-/data/link_to_pstar_primary>> matlab&
+# Log in to the ship server via SSH and change to the processing work directory
+# Example below for server 'kolea' and user 'kristin'
+kristin@kolea:~$ cdwd
+
+# The prompt updates to show your new location '/data/pstar' or '/data/link_to_pstar_primary'
+kristin@kolea:/data/pstar$ 
+
+# Start MATLAB in the background
+kristin@kolea:/data/pstar$ matlab &
 ```
 
-In the MATLAB prompt, you will be asked to choose between LADCP, moored, or CTD/underway processing. Enter 2 to select the option for moored processing:
+### 🎛️ In the MATLAB Prompt
+
+When MATLAB launches, you will be asked to choose between LADCP, moored, or CTD/underway processing. Enter `2` to select moored processing:
 
 ```matlab
 tunning sea startup
@@ -39,7 +48,7 @@ MOORPROC_G contains:
        location: 'atsea'
         basedir: '/data/link_to_pstar_primary/projects/osnap'
            YEAR: 2024
-       operator: 'sams\sa07kb'
+       operator: 'kristin'
       cruisedir: '/data/link_to_pstar_primary/projects/osnap/cruises/dy174'
      ctddatadir: '/data/link_to_pstar_primary/projects/osnap/cruises/dy174/data/ctd'
       reportdir: '/data/link_to_pstar_primary/projects/osnap/cruises/dy174/dy174/report_tables'
