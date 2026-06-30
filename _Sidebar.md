@@ -1,5 +1,7 @@
 ### [Wiki Navigation](_Sidebar)
 
+*[[Home]]
+
 #### 1. Getting Started
 * [[Directory Tree Standards]]
 * [[Git Repository Setup & Cloning]] 
