@@ -8,16 +8,20 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 
 ### 1. Getting Started
 * **[Directory Tree Standards](Directory-Tree-Standards)** – Where to place git repository, other software dependencies and data.
-* **[Repository Setup & Cloning](Getting-Started-&-Cloning)** – How to clone the code and standard branch policies.
-* **[Onboard Git Shift Workflow](Onboard-Git-Shift-Workflow)** - Suggested git workflow routine for at sea
+* **[Git Repository Setup & Cloning](Git-Repository-Setup-&-Cloning)** – How to clone the code and standard branch policies.
+* **[Onboard Git Shift Workflow](Onboard-Git-Shift-Workflow)** – Suggested git workflow routine for at sea.
 
 ### 2. Matlab Setup
 * **[At-Home & Local Setup](At-Home-&-Local-Setup)** – Setting up MATLAB without using MEXEC.
 
-### 3. Processing Pipelines
-* **[Moored MicroCAT Pipeline](Moored-MicroCAT-Pipeline)** – Processing autonomous, long-term moored instrument strings.
-* **[Lowered MicroCAT & Calibration Dips](Lowered-MicroCAT-&-Calibration-Dips)** – Post-cruise calibration checks and profile alignment routines.
+### 3. At Sea Processing 
+* **[Moored MicroCAT](Moored-MicroCAT)** – Processing stage 1 and 2.
+* **[Lowered MicroCAT & Calibration Dips](Lowered-MicroCAT-&-Calibration-Dips)** – Instrument calibration checks before and after mooring deployment.
+* **[Moored current meters](Moored-current-meters)** – Processing stage 1 and 2.
+* **[Moored ADCP (RDI)](Moored-ADCP-(RDI))** – Processing stage 1 and 2. 
+* **[Moored ADCP (Signature 55)](Moored-ADCP-(Signature-55))** – Processing stage 1 and 2. 
 
+#### 4. Delayed time Processing 
 ---
 
 ## ⚓ Cruise & Version Control Workflow
