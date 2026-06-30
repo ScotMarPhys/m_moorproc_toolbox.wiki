@@ -1,0 +1,46 @@
+# 🌊 Instrument Calibration Overview
+
+Calibration of mooring instruments is essential to obtain accurate physical and biogeochemical measurements, ultimately minimising errors in transport calculations. 
+
+---
+
+## 🔬 Core Inter-Calibration Dips (CTD, Temperature, Conductivity)
+For moored CTD instruments (such as MicroCATs), calibration coefficients are obtained via **inter-calibration casts** (caldips) performed before deployment and after recovery.
+
+### The Caldip Process
+1. **Mounting:** Moored instruments are physically attached to the shipboard CTD rosette frame.
+2. **Caldip:** A deep cast is executed, covering the full pressure ranges the instruments will encounter while deployed.
+3. **Bottle Stops:** During the upcast, the rosette performs 12 distinct bottle stops of 5 minutes each.
+4. **Analysis:** Comparing the moored data against the 1Hz-bin averaged shipboard CTD data generates specific calibration coefficients for:
+   * **T** (Temperature)
+   * **C** (Conductivity)
+   * **P** (Pressure)
+5. **Purposes:** The caldips are performed for two main reasons:
+   * **Pre-Deployment Checks:** To verify that MicroCATs meet the required accuracy before deployment and to select the correct deployment depths based on their performance.
+   * **Delayed-Time Processing:** To calibrate mooring instruments to obtain the accurate physical measurements needed to detect climate trends.
+
+> ⚠️ **Toolbox Scope Note**
+> Mechanical current meters and Acoustic Doppler Current Profilers (ADCPs) are **not** calibrated using these lowered rosette casts. However, in later stages, calibrated data from nearby MicroCATs may be used to correct current meter/ADCP pressure. Additionally, a combination of calibrated MicroCAT data and vertical T/S-profiles from climatology may be used for speed-of-sound corrections.
+
+---
+
+## 🧪 Biogeochemical & Delayed-Time Calibration
+For advanced sensors measuring variables such as **pH** and **Dissolved Oxygen**, calibration is handled in delayed time. 
+
+* **Methodology:** Data is calibrated post-cruise by comparing sensor logs directly to discrete water samples collected from the rosette during pre-recovery and post-deployment CTD casts close to the mooring location.
+* **Future Standards:** While our long-term data management aims to fully align with **GOSNAP and GO-SHIP guidelines** for these sensors, these specific biogeochemical calibration workflows are **not yet integrated** into this MATLAB processing toolbox.
+
+---
+
+## 📋 General Processing Stages
+Regardless of the instrument, data moving through this toolbox generally follows six distinct processing phases:
+
+### Real-time processing – at-sea
+1. **Initial Processing Setup:** Creating the data processing metadata (.dat) files.
+2. **Raw Data Ingestion:** Downloading and archiving raw files from the instruments.
+3. **Format Conversion:** Converting raw instrument formats to standard Rapid Data Base (RDB) or NetCDF formats (Stage 1 processing).
+4. **Data Trimming:** Trimming deployment/recovery transients, generating basic statistics, and creating summary QA plots (Stage 2 processing).
+
+### Delayed-time processing – at-home
+5. **Calibration & Quality Control:** Applying caldip coefficients (where applicable) and flagging routines to the moored MicroCAT data (Delayed-time processing).
+6. **Data Gridding:** Interpolating data into a regularly gridded dataset for each mooring.
