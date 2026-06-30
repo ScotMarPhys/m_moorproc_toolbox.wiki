@@ -1,4 +1,4 @@
-# Git: Getting Started & Cloning
+# Git Repository Setup & Cloning
 
 This page covers how to download the toolbox locally, configure your working environment, and follow our standardized branch workflows for cruise deployment.
 
