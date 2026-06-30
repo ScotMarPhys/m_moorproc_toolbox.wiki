@@ -14,15 +14,20 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 
 ### 2. Matlab Setup
 * **[At-Home & Local Setup](At-Home-&-Local-Setup)** – Setting up MATLAB without using MEXEC.
+* **[At-Sea Setup](At-Sea Setup)** - Setting up MATLAB using MEXEC.
 
-### 3. At Sea Processing 
+#### 3. Metadata Configuration & Inputs
+* [[At-Sea Metadata Files]] – Caldips, mooring info, and anchor triangulation files.
+* [[Delayed-Time Metadata Calibration Entries]] – Mooring names, cruise IDs, and instrument deployment depths.
+
+### 4. At Sea Processing 
 * **[Lowered MicroCAT & Calibration Dips](Lowered-MicroCAT-&-Calibration-Dips)** – Instrument calibration checks before and after mooring deployment.
 * **[Moored MicroCAT](Moored-MicroCAT)** – Processing stage 1 and 2.
 * **[Moored current meters](Moored-current-meters)** – Processing stage 1 and 2.
 * **[Moored ADCP (RDI)](Moored-ADCP-(RDI))** – Processing stage 1 and 2. 
 * **[Moored ADCP (Signature 55)](Moored-ADCP-(Signature-55))** – Processing stage 1 and 2. 
 
-#### 4. Delayed time Processing 
+#### 5. Delayed time Processing 
 ---
 
 ## ⚓ Cruise & Version Control Workflow
