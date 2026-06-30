@@ -11,8 +11,8 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 * **[Repository Setup & Cloning](Getting-Started-&-Cloning)** – How to clone the code and standard branch policies.
 * **[Onboard Git Shift Workflow](Onboard-Git-Shift-Workflow)** - Suggested git workflow routine for at sea
 
-### 2. Environment & Configuration
-* **[At-Home & Local Setup](At-Home-&-Local-Setup)** – Setting up MATLAB and finding documentation path baselines.
+### 2. Matlab Setup
+* **[At-Home & Local Setup](At-Home-&-Local-Setup)** – Setting up MATLAB without using MEXEC.
 
 ### 3. Processing Pipelines
 * **[Moored MicroCAT Pipeline](Moored-MicroCAT-Pipeline)** – Processing autonomous, long-term moored instrument strings.
