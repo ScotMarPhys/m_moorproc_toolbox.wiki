@@ -1,4 +1,11 @@
-At-Sea, when using a NOC-OCP server, m_moorproc_toolbox will be set up using MEXEC.
+#🌊 At Sea Setup
+At Sea, when using a NOC-OCP server, m_moorproc_toolbox will be set up using MEXEC. 
+
+If you do not want to use MEXEC at sea, follow [At Home & Local Setup](At-Home-&-Local-Setup)
+
+```diff
+- Add details how to setup m_moorproc_toolbox using MEXEC
+```
 
 Login to ship-server as instructed at the befinning of the cruise.
 ```bash
@@ -7,9 +14,9 @@ Ubuntu/home/$User_name:>>
 >> cdwd
 # Start matlab, setup will run automatically
 >> matlab&
-```bash
-
+```
 In the Matlab prombt you will have to choose between LADCP, moored or CTD/underway processing. Choose moored:
+
 ```matlab
 tunning sea startup
 processing LADCP (1), moored (2), or CTD/underway only (0)?   2
