@@ -4,24 +4,35 @@ Before running the processing scripts at sea, specific metadata files must be ma
 
 ---
 
-## 🔬 1. Caldip Metadata Files
-Each caldip requires its own metadata file. 
+## 🔢 1. Naming Conventions and Instrument Codes
+
+* **Project Deployment Period:** The iteration number of the project deployment cruise. For OSNAP, see \metadata\cal_coef\osnap\cruise_id.csv for details
+* **Mooring Deployment Period:** The specific iteration number for an individual mooring site. For example, if a particular mooring is being deployed for the 7th time, its period is `7`. 
+  > 💡 **Note:** The mooring deployment period and project deployment period are not always the same. Some mooring sites were established later in the project history and will therefore have lower mooring deployment numbers.
+* **Mooring ID Syntax:** `<moor>_<deployment_id>_<year_of_deployment>` (e.g., `rteb1_07_2022` refers to mooring RTEB1, deployed for the 7th time in the year 2022).
+
+* **Standard Instrument Codes:**
+```text
+324: Teledyne RDI ADCP
+329: Nortek Signature 55 ADCP
+335: Seabird SBE37-ODO MicroCAT
+337: Seabird SBE37 MicroCAT
+368/370: Nortek Aquadopp
+465: Seabird SBE53 Bottom Pressure Recorder
+```
+
+---
+
+## 🔬 2. Caldip Metadata Files
+
+Each calibration dip requires its own unique metadata configuration file.
 
 * **Directory Path:** `<moordatadir>/proc_calib/$cruise/cal_dip/`
-* **Filename Pattern:** `cast<cast_number>info.dat` (e.g., `cast2info.dat`), <cast_number> here refers to the total number of CTD cast (in example CTD 2 of the cruise was a caldip).
-* **Purpose:** This file sets metadata of the caldip cast like the location, depth, date and time and the allocated depth, what kind of instrument (this is a number), serial number, and the deployment period number.
-```diff
-- Add explanation of deployment period number
-- Does not apear logical to me, we do not know, which mooring the instruments will be on - does is maybe refer to osnap/rapid seasons?
-```
-* Number to identify instruments:
-  * 337 = microCAT
-  * 335 = ODO
-  * 368/370 = NOR
-  * 375 = seaFET 
+* **Filename Pattern:** `cast<cast_number>info.dat` (e.g., `cast2info.dat`). The `<cast_number>` matching string refers to the total consecutive CTD cast number of the cruise (e.g., if CTD cast 2 was the calibration dip, the file is named `cast2info.dat`).
+* **Purpose:** This file defines the metadata of the caldip cast (location, depth, date, and time window) and maps out the target instrument types, serial numbers, and the target project deployment period.
 
 <details>
-<summary><b>Click here to see example, i.e. cast2info.dat file</b></summary>
+<summary><b>Click here to see an example cast2info.dat file</b></summary>
 
 ```txt
 Mooring            = cast2
@@ -54,16 +65,16 @@ Columns            = z:instrument:serialnumber:deployment
 
 ---
 
-## ⚓ 2. Mooring Metadata Control Files
+## ⚓ 3. Mooring Metadata Control Files
+
 Every individual mooring deployment requires a unique deployment anchor file to initiate the processing pipeline.
 
 * **Directory Path:** `<moordatadir>/proc/<moorname>/`
 * **Filename Pattern:** `<moorname>info.dat` (e.g., `rteb1_07_2022info.dat`)
-* **Purpose:** Contains metadata for mooring position (lon, lat, waterdepth and mean magnetic deviation during the deployment), deployment period, nominal depths and serial numbers of each instrument.
-* **Mooring naming convention**: <mooring_id>\_<deployment_id>\_<year_of_deployment>, e.g. `rteb1_07_2022` refers to mooring RTEB1, which was deployed for the 7th time in the year 2022.
+* **Purpose:** Contains localized metadata for the fixed mooring position (longitude, latitude, water depth, and the calculated mean magnetic deviation during the deployment window), the unique mooring deployment period, nominal sensor depths, and tracking serial numbers for each instrument on the line.
 
 <details>
-<summary><b>Click here to see example of rteb1_07_2022info.dat </b></summary>
+<summary><b>Click here to see an example rteb1_07_2022info.dat file</b></summary>
 
 ```txt
 Mooring 	= rteb1_07_2022
@@ -103,17 +114,20 @@ Columns 	= z:instrument:serialnumber
 
 ---
 
-## 📐 3. Acoustic Triangulation Files
-When resolving exact mooring positions on the seafloor, two text-based input files must be added to your reporting folder.
+## 📐 4. Acoustic Triangulation Files
+
+When resolving the exact landing positions of a mooring on the seafloor, two text-based input files must be added to your dedicated reporting folder.
 
 * **Directory Path:** `<reportdir>/moor_positions/`
 
-### File A: Targets List (Optional Input)
-* **Filename Pattern:** `targets_<cruise>.txt`
-* **Format Requirements:** Decimal degrees format (North/East).
-* **Syntax:** `{moor} {lat} {lon}`
-
-### File B: Triangulation Timing Log (Mandatory Input)
+### File A: Triangulation Timing Log (Mandatory Input)
 * **Filename Pattern:** `<moor>_times.txt`
-* **Format Requirements:** Space-separated integers and floats.
-* **Syntax:** `YYYY MM DD HH MM SS range depth`
+* **Format Requirements:** Standard space-separated integers and floats.
+* **Syntax structure:** `YYYY MM DD HH MM SS range depth`
+
+### File B: Targets List (Optional Input)
+* **Filename Pattern:** `targets_<cruise>.txt`
+* **Format Requirements:** Decimal degrees format (North/East entries).
+* **Syntax structure:** `<moor> lat lon`
+
+> ⚠️ **Important:** Ensure that the `<moor>` prefix string used in the filename of your timing log matches the exact string entry inside the target list file.
