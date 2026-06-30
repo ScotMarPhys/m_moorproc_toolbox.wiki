@@ -12,11 +12,15 @@
 * [[At-Home & Local Setup]] 
 * [[At-Sea Setup]] 
 
-#### 3. At Sea Processing 
+#### 3. Metadata Configuration & Inputs
+* [[At-Sea Metadata Files]] – Caldips, mooring info, and anchor triangulation files.
+* [[Delayed-Time Metadata Calibration Entries]] – Mooring names, cruise IDs, and instrument deployment depths.
+
+#### 4. At Sea Processing 
 * [[Lowered MicroCAT & Calibration Dips]] 
 * [[Moored MicroCAT]]
 * [[Moored current meters]] 
 * [[Moored ADCP (RDI)]]  
 * [[Moored ADCP (Signature 55)]]
 
-#### 4. Delayed time Processing 
+#### 5. Delayed time Processing 
