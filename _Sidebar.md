@@ -13,8 +13,7 @@
 * [[At-Sea Setup]] 
 
 #### 3. Metadata Configuration & Inputs
-* [[At-Sea Metadata Files]]
-* [[Delayed‐Time Metadata Files]]
+* [[Metadata Files]]
 
 #### 4. At Sea Processing 
 * [[Lowered MicroCAT & Calibration Dips]] 
