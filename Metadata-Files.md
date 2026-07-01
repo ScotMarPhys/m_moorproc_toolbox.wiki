@@ -157,13 +157,13 @@ For each new project deployment period, create a new file containing the deploym
 ###  2. Cruise id
 You must manually add the new cruise information to the following tracking spreadsheets within the same directory:
 
-* **File: ** `cruise_id.cvs`
+* **File:** `cruise_id.cvs`
 * **Action Required:** Open [cruise_id.csv](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/cruise_id.csv) and append a new entry line.
 * **Data Fields:** 
   1. The official cruise alphanumeric string (e.g., `dy174`).
   2. A unique sequential integer identifier mapped to the cruise.
 
 ### 3. Mooring name and the associated deployment and recovery cruise identifier
-* **File: ** `microcat_calib_cruise.csv`
-* **Action Required:** Open this [microcat_calib_cruise.csv](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/microcat_calib_cruise.csv) and append the unique mooring configuration details.
+* **File:** `microcat_calib_cruise.csv`
+* **Action Required:** Open [microcat_calib_cruise.csv](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/microcat_calib_cruise.csv) and append the unique mooring configuration details.
 * **Data Fields:**  listing the Mooring ID `<moor>_<deployment_id>_<year_of_deployment>` with the unique integer identifyer of the deployment and recovery cruise given in [cruise_id.csv](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/cruise_id.csv).
