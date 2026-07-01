@@ -72,7 +72,7 @@ Every individual mooring deployment requires a unique deployment anchor file to 
 * **Directory Path:** `<moordatadir>/proc/<moorname>/`
 * **Filename Pattern:** `<mooring_id>info.dat` (e.g., `rteb1_07_2022info.dat`)
 * **Action required:** Created a new file for each recovered mooring.
-* **Purpose:** Contains localized metadata for the fixed mooring position (longitude, latitude, water depth, and the calculated mean magnetic deviation during the deployment window), the unique mooring deployment period, nominal sensor depths, and tracking serial numbers for each instrument on the line.
+* **Purpose:** Contains metadata for the mooring position (longitude, latitude, water depth), mean magnetic deviation for full deployment period, the unique mooring deployment period number, nominal sensor depths, and tracking serial numbers for each instrument.
 
 > You can create this file already after a deployment, which then only needs to be updated with missing information during the future recovery cruise.
 
