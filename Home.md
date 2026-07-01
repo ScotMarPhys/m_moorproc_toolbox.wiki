@@ -16,7 +16,7 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 * **[At-Home & Local Setup](At-Home-&-Local-Setup)** – Setting up MATLAB without using MEXEC.
 * **[At-Sea Setup](At-Sea-Setup)** - Setting up MATLAB using MEXEC.
 
-#### 3. Metadata Configuration & Inputs
+### 3. Metadata Configuration & Inputs
 * **[Metadata Files](Metadata-Files)** 
   * Naming conventions: project and mooring deployment period, mooring ID, standard instrument codes
   * Real-time: Caldip/mooring `info.dat` and anchor triangulation files. 
