@@ -6,7 +6,7 @@ Before running the processing scripts at sea, specific metadata files must be ma
 
 ## 🔢 1. Naming Conventions and Instrument Codes
 
-* **Project Deployment Period:** The iteration number of the project deployment cruise. For OSNAP, see \metadata\cal_coef\osnap\cruise_id.csv for details
+* **Project Deployment Period:** The unique cruise identifyer, which is the iteration number of the project deployment cruise. For OSNAP, see \metadata\cal_coef\osnap\cruise_id.csv for details
 * **Mooring Deployment Period:** The specific iteration number for an individual mooring site. For example, if a particular mooring is being deployed for the 7th time, its period is `7`. 
   > 💡 **Note:** The mooring deployment period and project deployment period are not always the same. Some mooring sites were established later in the project history and will therefore have lower mooring deployment numbers.
 * **Mooring ID Syntax:** `<moor>_<deployment_id>_<year_of_deployment>` (e.g., `rteb1_07_2022` refers to mooring RTEB1, deployed for the 7th time in the year 2022).
