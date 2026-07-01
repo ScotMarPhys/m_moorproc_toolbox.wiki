@@ -17,8 +17,10 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 * **[At-Sea Setup](At-Sea-Setup)** - Setting up MATLAB using MEXEC.
 
 #### 3. Metadata Configuration & Inputs
-* [[At-Sea Metadata Files]] – Caldips, mooring info, and anchor triangulation files.
-* [[Delayed‐Time Metadata Files]] – Mooring names, cruise IDs, and instrument deployment depths.
+* **[Metadata Files](Metadata-Files)** 
+  * Naming conventions: project and mooring deployment period, mooring ID, standard instrument codes
+  * Real-time: Caldip/mooring `info.dat` and anchor triangulation files. 
+  * Delayed-time: Instrument deployment depths and cruise IDs
 
 ### 4. At Sea Processing 
 * **[Lowered MicroCAT & Calibration Dips](Lowered-MicroCAT-&-Calibration-Dips)** – Instrument calibration checks before and after mooring deployment.
