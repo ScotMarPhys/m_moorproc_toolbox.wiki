@@ -23,7 +23,7 @@
 ## Real-time processing
 Before running the processing scripts at sea, specific metadata files must be manually populated in their respective directory paths.
 
-### 🔬 1. Caldip Metadata Files
+### 🔬 1. Caldip `info.dat` Files
 
 Each calibration dip requires its own unique metadata configuration file.
 
@@ -65,7 +65,7 @@ Columns            = z:instrument:serialnumber:deployment
 </details>
 
 
-### ⚓ 2. Mooring Metadata Control Files
+### ⚓ 2. Mooring `info.dat` Files
 
 Every individual mooring deployment requires a unique deployment anchor file to initiate the processing pipeline.
 
@@ -154,7 +154,7 @@ For each new project deployment period, create a new file containing the deploym
 
 
 
-###  2. Cruise id
+###  2. Cruise ID
 You must manually add the new cruise information to the following tracking spreadsheets within the same directory:
 
 * **File:** `cruise_id.cvs`
@@ -163,7 +163,7 @@ You must manually add the new cruise information to the following tracking sprea
   1. The official cruise alphanumeric string (e.g., `dy174`).
   2. A unique sequential integer identifier mapped to the cruise.
 
-### 3. Mooring name and the associated deployment and recovery cruise identifier
+### 3. Mooring ID and the associated deployment and recovery cruise identifier
 * **File:** `microcat_calib_cruise.csv`
 * **Action Required:** Open [microcat_calib_cruise.csv](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/microcat_calib_cruise.csv) and append the unique mooring configuration details.
 * **Data Fields:**  listing the Mooring ID `<moor>_<deployment_id>_<year_of_deployment>` with the unique integer identifyer of the deployment and recovery cruise given in [cruise_id.csv](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/cruise_id.csv).
