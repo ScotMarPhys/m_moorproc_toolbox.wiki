@@ -122,13 +122,13 @@ When resolving the exact landing positions of a mooring on the seafloor, two tex
 
 * **Directory Path:** `<reportdir>/moor_positions/`
 
-### File A: Triangulation Timing Log (Mandatory Input)
+#### File A: Triangulation Timing Log (Mandatory Input)
 * **Filename Pattern:** `<moor>_times.txt`
 * **Action required:** Create a new file for each mooring deployment.
 * **Format Requirements:** Standard space-separated integers and floats.
 * **Syntax structure:** `YYYY MM DD HH MM SS range depth`
 
-### File B: Targets List (Optional Input)
+#### File B: Targets List (Optional Input)
 * **Filename Pattern:** `targets_<cruise>.txt`
 * **Action required:** Create one file per cruise listing all deployed moorings and their target location.
 * **Format Requirements:** Decimal degrees format (North/East entries).
