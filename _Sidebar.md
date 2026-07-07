@@ -10,7 +10,8 @@
 
 #### 2. Matlab Setup
 * [[At-Home & Local Setup]] 
-* [[At-Sea Setup]] 
+* [[At-Sea Setup]]
+* [[Customising Paths and Functions]] 
 
 #### 3. Metadata Configuration & Inputs
 * [[Metadata Files]]
