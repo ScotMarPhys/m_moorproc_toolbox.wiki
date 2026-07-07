@@ -16,7 +16,7 @@
 * [[Metadata Files]]
 
 #### 4. At Sea Processing 
-* [[Lowered MicroCAT & Calibration Dips]] 
+* [[Lowered MicroCAT & Caldips]] 
 * [[Moored MicroCAT]]
 * [[Moored current meters]] 
 * [[Moored ADCP (RDI)]]  
