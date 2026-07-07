@@ -2,7 +2,7 @@
 
 If you need to modify default directories, add cruise-specific exceptions that do not follow standard conventions, or integrate new input/output files for a new instrument, you will need to edit the core configuration scripts. 
 
-### Common Configuration Files
+### Core Configuration Files
 
 | Script / Function | Purpose | Typical Modification |
 | :--- | :--- | :--- |
@@ -38,7 +38,7 @@ Using `mc_call_caldip` as an example, you can use the following commands:
 ---
 
 ### Adding a New Instrument to the Toolbox
-> 💡 **The Advantage of Centralized Paths:** Defining filenames and paths in a single, dedicated script means that if you ever need to change your data directory structure, you only have to edit `moor_inoutpaths.m`. The updates automatically propagate across all processing stages, removing the need to manually hunt down and edit every single loading script.
+> 💡 **The Advantage of Centralized Paths:** Defining filenames and paths in a single, dedicated script means that if you ever need to change your data directory structure, you only have to edit `moor_inoutpaths.m`. The updates automatically propagate across all processing stages, removing the need to manually hunt down and edit every single loading script. This architectural design also makes the toolbox easily adjustable when working with legacy datasets or external cruise structures that do not follow our suggested directory tree.
 
 > 💡 **How Auto-Propagation Works:** The `moor_inoutpaths` function automatically builds consistent file paths and names by combining global variables (like cruise ID) with your input `datatype` and `loc` (cast number or mooring ID) using MATLAB's `fullfile` and string formatting.
 
