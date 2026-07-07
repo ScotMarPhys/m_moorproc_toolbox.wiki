@@ -189,11 +189,11 @@ This functions outputs then relevent information into the prombt
 
 This script will also produce 4 plots for standard microcats. Figure 1 is created for each microcat on the cast and overplotted. Figures 34, 35 and 36 are the interesting once to assess for deployment:
 
-<img width="1000" alt="Figures created by m_call_caldip" src="https://github.com/user-attachments/assets/a8aabd1e-949e-4f3a-ad4f-4f4311ec5051" />
+<img width="2000" alt="Figures created by m_call_caldip" src="https://github.com/user-attachments/assets/a8aabd1e-949e-4f3a-ad4f-4f4311ec5051" />
 
 You can now zoom in for depth, conductivity and temperature to access if the MC performs well at the depth you want to install it. The example below focuses on the stop at 1500m which is relevant for the MC at 1600m (6829, dashed pink line). The black solid lines show the two CTD sensors and the gray dashed lines frame the envelope which the MC measurements should be within to fulfil the accuracy criteria.
 
-<img width="1000"  alt="Caldip results zoomed in to 1500m" src="https://github.com/user-attachments/assets/f2977151-124d-498b-a425-cee4e98ff9cd" />
+<img width="2000"  alt="Caldip results zoomed in to 1500m" src="https://github.com/user-attachments/assets/f2977151-124d-498b-a425-cee4e98ff9cd" />
 
 In this example for conductivity, instrument 6829 for 1600m (dashed pink line) performs poorly. The overall accuracy of the instrument should be check. If possible, all stops could be check to deploy the instrument in a depth with better performance (if pressure testing of the two instruments to be swapped allows).
 
@@ -217,7 +217,7 @@ The script provides you with statistic which are output as text and two summary 
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/a352a8be-4507-4f2a-af0e-df74a19b544b" />
 
 #### Statistics
-```bash
+```
 Conductivity 
 Mean of all differences  0.00769 std  0.00993 Std err  0.00006 No of outliers 0 
  
@@ -283,3 +283,8 @@ Number Samples Depth  Test    Dif  St.D.       Dif  St.D.    Dif  St.D.    Dif  
   3484   31  1800  2032   0.0069   0.00441   0.0035   0.00601  -3.5   0.2   NaN   NaN
   6835   31  2000  2032   0.0081   0.00558   0.0042   0.00604   2.1   0.2   NaN   NaN
 ```
+
+The criteria for a good performance of an instrument is: 
+good = temperature offset <0.01°C (0.005 in temp?), conductivity offset < 0.015 mS/cm, pressure offset variable
+
+On average, 6829 is just within the accepted tolerance values for conductivity, however it performs poorly at its deployment depth. In the best case, it should be sent to service. If this is not possible, it should be swapped with an instrument that is performing better at the planned deployment depth of 6829, and at the same time 6829 should perform better on its newly allocated depth. Please note that in this example other instruments perform even worse and should be prioritise for service.
