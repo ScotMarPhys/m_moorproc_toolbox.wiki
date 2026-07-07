@@ -23,7 +23,7 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
   * Delayed-time: Instrument deployment depths and cruise IDs
 
 ### 4. At Sea Processing 
-* **[Lowered MicroCAT & Caldips](Lowered-MicroCAT-&-Caldips)** – Instrument calibration checks before and after mooring deployment.
+* **[Lowered MicroCAT & Caldips](Lowered-MicroCAT-&-Caldips)** – Instrument calibration checks before deployment.
 * **[Moored MicroCAT](Moored-MicroCAT)** – Processing stage 1 and 2.
 * **[Moored current meters](Moored-current-meters)** – Processing stage 1 and 2.
 * **[Moored ADCP (RDI)](Moored-ADCP-(RDI))** – Processing stage 1 and 2. 
