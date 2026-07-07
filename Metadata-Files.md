@@ -2,21 +2,28 @@
 ---
 ## Naming Conventions and Instrument Codes
 
-* **Project Deployment Period:** Is given as the iteration number of the project deployment period. For example, the osnap deployment period 1 started in 2014 (deployment) and ended in 2015 (recovery). For OSNAP, see [/metadata/cal_coef/osnap](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap) for details.
-* **Mooring Deployment Period:** The specific iteration number for an individual mooring site. For example, if a particular mooring is being deployed for the 7th time, its period is `07`. 
-  > 💡 **Note:** The mooring deployment period and project deployment period are not always the same. Some mooring sites were established later in the project history and will therefore have lower mooring deployment numbers.
-* **Mooring ID:** `<moor>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022` refers to mooring RTEB1, deployed for the 7th time in the year 2022).
+### Naming Conventions and Instrument Codes
+
+| **Name** | **Description** | **Example / Notes** |
+| :--- | :--- | :--- |
+| **Project Deployment Period** | Iteration number of the overall project timeline. | OSNAP Period 1: 2014 (deploy) – 2015 (recover). |
+| **Mooring Deployment Period** | Specific iteration number for an individual mooring site. | Format: `07` (7th deployment). May not match project period. |
+| **Mooring ID** | Unique identifier string combining site, period, and year. | `<moor>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
+| **Standard Instrument Codes** | Unique numerical identifier of instruments | Used to select instrument specific processing routines. For specific codes see table below |
+
+> 💡 **Note:** The mooring deployment period and project deployment period are not always the same. Some mooring sites were established later in the project history and will therefore have lower mooring deployment numbers. For OSNAP project details, see the [/metadata/cal_coef/osnap](https://github.com) documentation.
 
 
-* **Standard Instrument Codes:**
-```text
-324: Teledyne RDI ADCP
-329: Nortek Signature 55 ADCP
-335: Seabird SBE37-ODO MicroCAT
-337: Seabird SBE37 MicroCAT
-368/370: Nortek Aquadopp
-465: Seabird SBE53 Bottom Pressure Recorder
-```
+**Standard Instrument Codes:**
+
+| **Code** | **Instrument Make** | **Instrument Type** |
+| :--- | :--- | :--- |
+| **324** | Teledyne RDI ADCP | Acoustic Doppler Current Profiler |
+| **329** | Nortek Signature 55 ADCP | Acoustic Doppler Current Profiler |
+| **335** | Seabird SBE37-ODO MicroCAT | Conductivity, temperature, depth, and dissolved oxygen recorder |
+| **337** | Seabird SBE37 MicroCAT | Conductivity, temperature, depth recorder |
+| **368 / 370** | Nortek Aquadopp | Single point acoustic current profiler |
+| **465** | Seabird SBE53 Bottom Pressure Recorder | Pressure gauge |
 
 ---
 
