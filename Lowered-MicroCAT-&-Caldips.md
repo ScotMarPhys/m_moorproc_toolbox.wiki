@@ -25,9 +25,10 @@ This page describes the steps to process lowered MicroCATs at sea prior to deplo
   * `cast<cast_number>info.dat` in the directory `MOORPROC_G.moordatadir/proc_calib/<cruise>/cal_dip/`
 * **Data Input Folders:** Ensure input files are stored in the correct data folders. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
   * **Current Cruise CTD:** Store the CTD files (`<cast_number>_raw.nc` and `<cast_number>_psal.nc`) from the current cruise in `MOORPROC_G.ctddatadir`. These files might be uncalibrated or in an intermediate calibration state.
-  * **Previous Cruise CTD (optional at-sea - just needed for delayed-mode):** Store pre-deployment CTD files from the previous cruise (`*_1hz.nc`, `*.ros`, and `*_align_ctm.cnv`) in the directory `MOORPROC_G.basedir/cruises/<cruise>/data/ctd`.
+  * **Previous Cruise CTD (optional):** Store pre-deployment CTD files from the previous cruise (`*_1hz.nc`, `*.ros`, and `*_align_ctm.cnv`) in `MOORPROC_G.basedir/cruises/<cruise>/data/ctd`. 
+    > 💡 **Note:** These files are required for delayed-mode processing only and can be skipped during the cruise. Staging them now ensures you have them readily available when you begin delayed-mode calibration later.
   * **Raw MicroCAT:** Ensure the raw MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) from the calibration dip are stored in the directory `MOORPROC_G.moordatadir/raw/<cruise>/microcat_cal_dip/cast<cast_number>` (e.g., `.../cast2`). Create this directory if needed. Rename the raw `.cnv` files to `<serialnumber>_cal_dip_data.cnv` (e.g., `371234_cal_dip_data.cnv`).
-* **Software Environment:** Ensure MATLAB is open and set up. All relevant toolboxes should be added to your paths, and you should have a global variable `MOORPROC_G` containing all relevant directory information. If you have not done so, follow the instructions [here](At-Home-&-Local-Setup).
+* **Software Environment:** Ensure MATLAB is open and set up. All relevant toolboxes should be added to your paths, and you should have a global variable `MOORPROC_G` containing all relevant directory information. To set Matlab up, follow the instructions [here](At-Home-&-Local-Setup).
 
 ### Placeholder & Variable Definitions
 
@@ -99,7 +100,7 @@ Cross-reference the printed and manually logged `microcat.log` sheet against the
 Verify the contents of the newly created file via a terminal (Bash or PowerShell):
 
 ```bash
-> cat C:\(\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc_calib\dy174\cal_dip\cast2info.\)dat
+> cat C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc_calib\dy174\cal_dip\cast2info.dat
 Mooring            = cast2
 Latitude           = 28 44.22 N
 Longitude          = 15 47.47 W
