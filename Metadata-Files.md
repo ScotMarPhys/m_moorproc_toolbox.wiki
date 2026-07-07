@@ -6,6 +6,7 @@
 
 | **Name** | **Description** | **Example / Notes** |
 | :--- | :--- | :--- |
+| $cruise | Official cruise alphanumeric string | E.g., `jc238` |
 | **Project Deployment Period** | Iteration number of the overall project timeline. | OSNAP Period 1: 2014 (deploy) – 2015 (recover). |
 | **Mooring Deployment Period** | Specific iteration number for an individual mooring site. | Format: `07` (7th deployment). May not match project period. |
 | **Mooring ID** | Unique identifier string combining site, period, and year. | `<moor>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
