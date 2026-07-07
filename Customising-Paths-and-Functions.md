@@ -14,7 +14,7 @@ To modify these files directly from the MATLAB command window, use the `edit` co
 >> edit moor_inoutpaths
 >> edit m_setup
 ```
-> ⚠️ **Best Practice:** Usually cruise-specific exceptions that do not follow standard convection should be added an the end of a file or where suggested in the help menu of the script/function.
+> ⚠️ **Best Practice:** Usually cruise-specific exceptions that do not follow standard conventions should be added an the end of a file or where suggested in the help menu of the script/function.
 
 ---
 
