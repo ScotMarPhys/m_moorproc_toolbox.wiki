@@ -16,6 +16,8 @@ To modify these files directly from the MATLAB command window, use the `edit` co
 ```
 > ⚠️ **Best Practice:** Usually cruise-specific exceptions that do not follow standard conventions should be added an the end of a file or where suggested in the help menu of the script/function.
 
+> ⚠️ **Best Practice:** Always create a backup or work on a separate Git branch before making structural changes to `m_setup.m` or `moor_inoutpaths.m` to avoid disrupting active cruise processing loops.
+
 ---
 
 ### Exploring and Understanding Functions
@@ -32,8 +34,6 @@ Using `mc_call_caldip` as an example, you can use the following commands:
   ```matlab
   >> edit mc_call_caldip
   ```
-
-> ⚠️ **Best Practice:** Always create a backup or work on a separate Git branch before making structural changes to `m_setup.m` or `moor_inoutpaths.m` to avoid disrupting active cruise processing loops.
 
 ---
 
