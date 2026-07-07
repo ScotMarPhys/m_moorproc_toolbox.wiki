@@ -2,6 +2,7 @@
 ```diff
 TODO
 - Add info which script to edit to allow a different type of ctd format
+- Revise sensor accuracy range for good,medium and bad
 ```
 Lowered MicroCAT and CTD data from Caldips have two purposes:
 - Assure instrument has accuracy needed at wanted depth before deployment
@@ -80,7 +81,7 @@ MOORPROC_G contains:
 Matlab is succesfully set up, listing all data in global variable MOORPROC_G.
 
 2. Check printed and manually logged microcat.log of lowered microcat againt CTD log 
-3. Create `cast2info.dat` file and check:
+3. Create `cast2info.dat` file and check in bash/powershell terminal:
 
 ```bash
 > cat C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc_calib\dy174\cal_dip\cast2info.dat
@@ -109,7 +110,7 @@ Columns            = z:instrument:serialnumber:deployment
  1800   337 3484   1
  2000   337 6835   1
 ```
-4. Check that microcat data are in the right directory and renamed accordingly:
+4. In bash/powershell terminal check that microcat data are in the right directory and renamed accordingly:
 
 ```bash
 > ls  C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\raw\dy174\microcat_cal_dip\cast2\
@@ -154,7 +155,7 @@ Mode                 LastWriteTime         Length Name
 -a----        14/06/2024     22:05          46635 6835_cal_dip_data.xml
 -a----        14/06/2024     22:05           3176 6835_cal_dip_data.xmlcon
 ```
-5. Check that ctd data are in the right directory:
+5. In bach/powershell terminal check that ctd data are in the right directory:
 
 ```bash
 >ls C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\cruises\dy174\data\ctd\*002*
@@ -187,15 +188,98 @@ This functions outputs then relevent information into the prombt
 * The output directory and name of the output rodb file
 
 This script will also produce 4 plots for standard microcats. Figure 1 is created for each microcat on the cast and overplotted. Figures 34, 35 and 36 are the interesting once to assess for deployment:
-<img width="2553" height="1198" alt="image" src="https://github.com/user-attachments/assets/a8aabd1e-949e-4f3a-ad4f-4f4311ec5051" />
+
+<img width="1000" alt="Figures created by m_call_caldip" src="https://github.com/user-attachments/assets/a8aabd1e-949e-4f3a-ad4f-4f4311ec5051" />
 
 You can now zoom in for depth, conductivity and temperature to access if the MC performs well at the depth you want to install it. The example below focuses on the stop at 1500m which is relevant for the MC at 1600m (6829, dashed pink line). The black solid lines show the two CTD sensors and the gray dashed lines frame the envelope which the MC measurements should be within to fulfil the accuracy criteria.
 
-<img width="2555" height="1198" alt="image" src="https://github.com/user-attachments/assets/f2977151-124d-498b-a425-cee4e98ff9cd" />
+<img width="1000"  alt="Caldip results zoomed in to 1500m" src="https://github.com/user-attachments/assets/f2977151-124d-498b-a425-cee4e98ff9cd" />
 
 In this example for conductivity, instrument 6829 for 1600m (dashed pink line) performs poorly. The overall accuracy of the instrument should be check. If possible, all stops could be check to deploy the instrument in a depth with better performance (if pressure testing of the two instruments to be swapped allows).
 
-To check the overall performance of the instruments you can run mc_caldip_check
+7. To check the overall performance of the instruments you can run `mc_caldip_check` in Matlab
+```matlab
+>> mc_caldip_check
+Which cast number? 2
+Which CTD sensors (1 or 2 [or blank to use already-selected primary])?) 
+Which CTD oxygen (1 or 2 [or blank to use already-selected primary])?
 
-The criteria for a good performance of an instrument is: 
-good = temperature offset <0.01°C (0.005 in temp?), conductivity offset < 0.015 mS/cm, pressure offset variable
+```
+Again, the prombt will list all relevant input files used by `mc_caldip_check`.
+
+Here you need to know which you primary sensor of the CTD is, if not already selected. Ask your CTD lead for that.
+
+Again, the prombt will list all relevant input files used by `mc_caldip_check`.
+
+The script provides you with statistic which are output as text and two summary figures, showing the mean and standard deviation of the difference between the instruments and CTD sensors which gives you and idea of the accuracy of the instrument.
+
+#### Figures
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/a352a8be-4507-4f2a-af0e-df74a19b544b" />
+
+#### Statistics
+```bash
+Conductivity 
+Mean of all differences  0.00769 std  0.00993 Std err  0.00006 No of outliers 0 
+ 
+Temperature 
+Mean of all differences  0.00027 std  0.00101 Std err  0.00006 No of outliers 1 
+ 5978   
+
+Pressure 
+Mean of all differences  1.59076 std  5.05697 Std err  0.03938 No of outliers 0 
+
+CTD stats for deepeset 10 dbar: 
+CTD mean temp (1,2)   2.5304   2.5302 
+CTD sdev temp (1,2)  0.00033  0.00021 
+CTD sensor mean and sdev diff tenperature  -0.00023  0.00017  
+CTD mean cond (1,2)  32.6616  32.6614 
+CTD sdev cond (1,2)  0.00030  0.00020 
+CTD sensor mean and sdev diff conductivity -0.00020  0.00015  
+CTD mean oxy (1,2) 238.3948 237.5959 
+CTD sdev oxy (1,2)  0.17466  0.19156 
+CTD sensor mean and sdev diff oxygen -0.78920  0.19871  
+ 
+Cast 2 start 28-Mar-2024 15:41:26 SBE-CTD sensor set 
+
+ Number of MicroCATs = 15 
+ Stats for cast 2 dday  87.709 to  87.714 with CTD sensor set  
+ ------------------------------------ 
+At maximum depth of CTD cast press = 3637.5 db std =  0.1 
+Serial  No.       Conductivity     Temperature     Pressure       Oxygen    Outliers 
+Number Samples  Mean Dif  St.D.  Mean Dif  St.D.  MeanDif  St.D. MeanDif  St.D. 
+  4800    44   0.0144  0.00034   0.0015  0.00040  -5.9  0.2    NaN  NaN   
+  4797    44   0.0177  0.00026  -0.0020  0.00020  -6.8  0.1    NaN  NaN   
+  5984    44   0.0065  0.00024  -0.0012  0.00020  -0.3  0.1    NaN  NaN   
+  4713    44   0.0283  0.00026   0.0012  0.00023  11.1  0.1    NaN  NaN   
+  5978    44   0.0222  0.00029   0.0037  0.00034   8.9  0.2    NaN  NaN  T 
+  4799    44   0.0016  0.00031   0.0001  0.00024   0.4  0.2    NaN  NaN   
+  3931    44  -0.0034  0.00040   0.0008  0.00049   9.0  0.1    NaN  NaN   
+  5780    44  -0.0039  0.00022   0.0009  0.00029   2.2  0.1    NaN  NaN   
+  6122    44   0.0095  0.00019   0.0003  0.00021   0.2  0.2    NaN  NaN   
+  5983    44  -0.0013  0.00046   0.0013  0.00045   0.3  0.1    NaN  NaN  c 
+  6322    44  -0.0038  0.00023   0.0003  0.00030   1.6  0.1    NaN  NaN   
+  6325    44   0.0054  0.00019   0.0010  0.00023   2.1  0.1    NaN  NaN   
+  6829    44   0.0148  0.00019  -0.0007  0.00022   3.5  0.1    NaN  NaN   
+  3484    44   0.0034  0.00020  -0.0000  0.00030  -2.8  0.2    NaN  NaN   
+  6835    44   0.0040  0.00017   0.0004  0.00024   0.5  0.2    NaN  NaN   
+Outliers only calculated for temp, cond and press 
+------------------------------------ 
+At nominal depth of instrument 
+Serial  No.   Nom.  Depth of   Conductivity     Temperature     Pressure      Oxygen
+Number Samples Depth  Test    Dif  St.D.       Dif  St.D.    Dif  St.D.    Dif  St.D.
+  4800   30    50    51   0.0267   0.00104  -0.0007   0.00084   0.9   0.6   NaN   NaN
+  4797   33   100   154   0.0859   0.03466   0.0367   0.02467   2.0   0.2   NaN   NaN
+  5984   34   175   152   0.0767   0.03606   0.0448   0.02536   2.1   0.5   NaN   NaN
+  4713   34   250   152   0.1052   0.03744   0.0473   0.02614   0.8   0.3   NaN   NaN
+  5978   29   325   405   0.0251   0.00376  -0.0010   0.00286   5.7   0.8   NaN   NaN
+  4799   29   400   405  -0.0019   0.00257  -0.0039   0.00150   0.7   0.1   NaN   NaN
+  3931   29   500   404  -0.0050   0.00406  -0.0018   0.00306   2.1   0.2   NaN   NaN
+  5780   29   600   404  -0.0044   0.00342  -0.0039   0.00163   1.0   0.2   NaN   NaN
+  6122   30   700   827   0.0305   0.02174   0.0137   0.01896  -0.3   0.1   NaN   NaN
+  5983   29   800   827   0.0080   0.01447   0.0059   0.01348  -0.4   0.1   NaN   NaN
+  6322   29  1000  1114  -0.0004   0.00196   0.0008   0.00169   1.2   0.1   NaN   NaN
+  6325   29  1200  1114   0.0004   0.00563  -0.0058   0.00525  -0.2   0.1   NaN   NaN
+  6829   31  1600  1525   0.0247   0.00765   0.0067   0.00680   0.9   0.1   NaN   NaN
+  3484   31  1800  2032   0.0069   0.00441   0.0035   0.00601  -3.5   0.2   NaN   NaN
+  6835   31  2000  2032   0.0081   0.00558   0.0042   0.00604   2.1   0.2   NaN   NaN
+```
