@@ -14,7 +14,7 @@ To modify these files directly from the MATLAB command window, use the `edit` co
 >> edit moor_inoutpaths
 >> edit m_setup
 ```
-> ⚠️ **Best Practice:** Usually cruise-specific excemption that do not follow standard convection should be added an the end of a file or where suggested in the help menu of the script/function.
+> ⚠️ **Best Practice:** Usually cruise-specific exceptions that do not follow standard convection should be added an the end of a file or where suggested in the help menu of the script/function.
 
 ---
 
@@ -38,6 +38,7 @@ Using `mc_call_caldip` as an example, you can use the following commands:
 ---
 
 ### Adding a New Instrument to the Toolbox
+> 💡 **The Advantage of Centralized Paths:** Defining filenames and paths in a single, dedicated script means that if you ever need to change your data directory structure, you only have to edit `moor_inoutpaths.m`. The updates automatically propagate across all processing stages, removing the need to manually hunt down and edit every single loading script.
 
 > 💡 **How Auto-Propagation Works:** The `moor_inoutpaths` function automatically builds consistent file paths and names by combining global variables (like cruise ID) with your input `datatype` and `loc` (cast number or mooring ID) using MATLAB's `fullfile` and string formatting.
 
@@ -58,6 +59,7 @@ Open `moor_inoutpaths.m` and add a new case identifier inside the `switch dataty
 ```
 
 > 💡 **Formatting Note on `%4.4d`:** The `4` specifies the *minimum* number of digits to display (padding shorter numbers with leading zeros); if a serial number has 5 or more digits, MATLAB dynamically expands the string so your data is never truncated.
+
 
 #### Step 2: Call the Paths in Your Default Processing Script
 In your main instrument execution script (e.g., a new stage-1 processor script), call `moor_inoutpaths` using your new instrument keyword to automatically load the structured file locations:
