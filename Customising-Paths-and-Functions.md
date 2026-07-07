@@ -48,6 +48,8 @@ If you need to add a completely new instrument type to the toolbox, you must reg
 Open `moor_inoutpaths.m` and add a new case identifier inside the `switch datatype` block. Define your custom storage directories and filename naming patterns within this block:
 
 ```matlab
+switch datatype
+
     case 'my_new_instrument'
         moor = loc;
         pd.rawpath    = fullfile(mg.moordatadir, 'raw', mg.cruise, 'my_new_instrument', moor);
