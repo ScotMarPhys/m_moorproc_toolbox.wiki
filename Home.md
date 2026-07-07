@@ -29,7 +29,7 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 * **[Moored ADCP (RDI)](Moored-ADCP-(RDI))** – Processing stage 1 and 2. 
 * **[Moored ADCP (Signature 55)](Moored-ADCP-(Signature-55))** – Processing stage 1 and 2. 
 
-#### 5. Delayed time Processing 
+### 5. Delayed time Processing 
 ---
 
 ## ⚓ Cruise & Version Control Workflow
