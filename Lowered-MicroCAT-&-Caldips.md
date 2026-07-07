@@ -1,29 +1,32 @@
-# Lowered MicroCAT & Caldips  
+# Lowered MicroCAT & Calibration Dips
+
 ```diff
 TODO
-- Add info which script to edit to allow a different type of ctd format
-- Revise sensor accuracy range for good,medium and bad
+- Add info which script to edit to allow a different type of CTD format
+- Revise sensor accuracy range for good, medium, and bad
 ```
-Lowered MicroCAT and CTD data from Caldips have two purposes:
-- Assure instrument has accuracy needed at wanted depth before deployment
-- Get an calibration ceofficient from deployed instrument using caldip before deployment and after recovery, which are usually perform on two seperate cruise.
 
-Here, we describe the steps to process lowered MicroCATs at sea before the deployment.
+Lowered MicroCAT and CTD data from calibration dips (caldips) serve two purposes:
+1. **Verification:** Assure the instrument maintains the required accuracy at the target depth before deployment.
+2. **Calibration:** Obtain a calibration coefficient for the deployed instrument using caldips before deployment and after recovery (which are usually performed on two separate cruises).
 
-> 💡 **Note:** This toolbox uses the output CTD files from the ocp_hydro_toolbox but can be adjusted to read other formats. To allow a different type of CTD format, edit the `[insert_script_name_here].m` script.
+This page describes the steps to process lowered MicroCATs at sea prior to deployment.
 
-> 💡 **Tip:** To keep track, all steps below for the at-sea caldip processing are listed in `<cruise>_m_moorproc_processing_caldip.docx` logsheet, which you can edit for your cruise and find [here](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/feature/pre_dy214_yk_improvements/Documents/logsheets_blank/YYXXX_m_moorproc_processing_caldip.docx)
+> 💡 **Note:** This toolbox uses the output CTD files from the `ocp_hydro_toolbox` by default but can be adjusted to read other formats. To allow a different type of CTD format, edit the `[insert_script_name_here].m` script.
 
-## Preperations
-* Ensure all metadata `info.dat` files are correctly created as described [here](Metadata-Files). The following file must be created:
+> 💡 **Tip:** To keep track, all steps below for at-sea caldip processing are listed in the `<cruise>_m_moorproc_processing_caldip.docx` logsheet. You can find a blank copy to edit for your cruise [here](https://github.com).
+
+---
+
+## Preparations
+
+* **Metadata:** Ensure all metadata `info.dat` files are correctly created as described [here](Metadata-Files). The following file must be created:
   * `cast<cast_number>info.dat` in the directory `MOORPROC_G.moordatadir/proc_calib/<cruise>/cal_dip/`
-* Ensure input files are stored in the correct data folders. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
-  * CTD files (`<cast_number>_raw.nc` and `<cast_number>_psal.nc`) from current cruise are stored in `MOORPROC_G.ctddatadir`. Those might be uncalibrated or in an intermediate calibration state. 
-  * (Optional at-sea) Pre-deployment CTD file from previous cruise (`*_1hz.nc`, `*.ros`, and `*_align_ctm.cnv`) are stored in the directory  `MOORPROC_G.basedir/cruises/<cruise>/data/ctd`. 
-  * Ensure the raw MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) from the calibration dip are stored in the directory  `MOORPROC_G.moordatadir/raw/<cruise>/microcat_cal_dip/cast<cast_number>` (e.g., `.../cast2`). Create this directory if needed. Rename the raw `.cnv` files to `<serialnumber>_dal_dip_data.cnv` (e.g. `371234_dal_dip_data.cnv`).
-  * (Optional at-sea) Pre-deployment CTD file from previous cruise (`*_1hz.nc`, `*.ros`, and `*_align_ctm.cnv`) are stored in the directory  `MOORPROC_G.basedir/cruises/<cruise>/data/ctd`. 
-* Ensure MATLAB is open and set up. All relevant toolboxes should be added to your paths, and you should have a global variable `MOORPROC_G` containing all relevant directory information. If you have not done so, follow the instructions [here](At-Home-&-Local-Setup).
-
+* **Data Input Folders:** Ensure input files are stored in the correct data folders. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
+  * **Current Cruise CTD:** Store the CTD files (`<cast_number>_raw.nc` and `<cast_number>_psal.nc`) from the current cruise in `MOORPROC_G.ctddatadir`. These files might be uncalibrated or in an intermediate calibration state.
+  * **Previous Cruise CTD (Optional at-sea):** Store pre-deployment CTD files from the previous cruise (`*_1hz.nc`, `*.ros`, and `*_align_ctm.cnv`) in the directory `MOORPROC_G.basedir/cruises/<cruise>/data/ctd`.
+  * **Raw MicroCAT:** Ensure the raw MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) from the calibration dip are stored in the directory `MOORPROC_G.moordatadir/raw/<cruise>/microcat_cal_dip/cast<cast_number>` (e.g., `.../cast2`). Create this directory if needed. Rename the raw `.cnv` files to `<serialnumber>_cal_dip_data.cnv` (e.g., `371234_cal_dip_data.cnv`).
+* **Software Environment:** Ensure MATLAB is open and set up. All relevant toolboxes should be added to your paths, and you should have a global variable `MOORPROC_G` containing all relevant directory information. If you have not done so, follow the instructions [here](At-Home-&-Local-Setup).
 
 ### Placeholder & Variable Definitions
 
@@ -31,31 +34,39 @@ Here, we describe the steps to process lowered MicroCATs at sea before the deplo
 | :--- | :--- | :--- |
 | `<cast_number>` | The numerical identifier of the specific CTD calibration dip cast. | If CTD cast 2 was the calibration dip, this is `2`. |
 | `<cruise>` | The identifier code for the specific research cruise. | `JR238` or `DY181` |
-| `<serialnumber>` | The unique factory serial number of the instrument. | e.g. `371234` |
+| `<serialnumber>` | The unique factory serial number of the instrument. | e.g., `371234` |
+
+---
 
 ## At-Sea - Overview
-Lowered microcat processing after the shipboard calibration casts is performed calling two scripts in the Matlab prombt:
+
+Lowered MicroCAT processing after the shipboard calibration casts is performed by calling two scripts in the MATLAB prompt:
 ```matlab
 >> mc_call_caldip
 >> mc_caldip_check
 ```
 
 #### mc_call_caldip
-The script <progdir>/stage1/microcat/mc_call_caldip.m loads:
-1. The raw microcat data located in `<moordatadir>/raw/$cruise/microcat_cal_dip/$castnber/` 
-2. The shipboard CTD data files for the `<cast_number>` (in `<ctddatadir>`)
-3. The caldip metadata file `cast<cast_number>info.dat` file located in `<moordatadir>/proc_calib/$cruise/cal_dip/`. 
+The script `<progdir>/stage1/microcat/mc_call_caldip.m` loads:
+1. The raw MicroCAT data located in `<moordatadir>/raw/<cruise>/microcat_cal_dip/cast<cast_number>/` 
+2. The shipboard CTD data files for `<cast_number>` (in `<ctddatadir>`)
+3. The caldip metadata file `cast<cast_number>info.dat` located in `<moordatadir>/proc_calib/<cruise>/cal_dip/`. 
 
-The script writes into a directory `<moordatadir>/proc_calib/$cruise/microcat/$castnber/` which is created automatically. It also stores any output from the raw2rodb conversion in the same directory. Plots are generated for all microcat data for one CTD cast with the shipboard CTD data located in `<reportdir>\datareports\figs\caldip\$castnber`. 
+The script automatically creates and writes into the directory `<moordatadir>/proc_calib/<cruise>/microcat/cast<cast_number>/`. It also stores any output from the `raw2rodb` conversion in this same directory. Plots comparing all MicroCAT data against the shipboard CTD data for the cast are generated and saved to `<reportdir>\datareports\figs\caldip\cast<cast_number>\`.
 
 #### mc_caldip_check
-The script `<progdir>/stage1/microcat/mc_caldip_check.m` provides a quick quantitative comparison of microcat caldip data with the shipboard CTD data. Data obtained at the deepest bottle stops are used in this comparison. For each instrument, differences in conductivity, temperature and pressure between each microcat and the CTD are calculated. The mean and standard deviation of the differences for each microcat are then presented in a table in `<reportdir>/datareports/microcat_check<cast_number>.log` and figures are stored in `<reportdir>/datareports/figs/caldip`.
+The script `<progdir>/stage1/microcat/mc_caldip_check.m` provides a quick quantitative comparison of MicroCAT caldip data with shipboard CTD data using measurements obtained at the deepest bottle stops. 
 
-## At-Sea - Practical example in Matlab
-Imaginary OSNAP cruise, DY174 which took place in 2024, and caldip is CTD cast 2
-This is run on a personal windows PC - so the path might differ, but the steps are the same
+For each instrument, differences in conductivity, temperature, and pressure between the MicroCAT and the CTD are calculated. The mean and standard deviation of these differences are compiled into a table saved at `<reportdir>/datareports/microcat_check<cast_number>.log`, and the corresponding figures are stored in `<reportdir>/datareports/figs/caldip/`.
 
-#### 1. Start matlab and setup toolbox
+---
+
+## At-Sea - Practical Example in MATLAB
+
+* **Scenario:** An imaginary OSNAP cruise (`DY174`) taking place in 2024. The caldip is CTD cast `2`.
+* **Environment:** This example is run on a local Windows PC—paths may differ slightly between machines, but the operational steps remain identical.
+
+#### 1. Start MATLAB and set up the toolbox
 ```matlab
 >> osnap_atsea_startupfile
 start year of this cruise?   2024
@@ -78,13 +89,16 @@ MOORPROC_G contains:
       reportdir: 'C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\cruises\dy174\report_tables'
     moordatadir: 'C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings'
 ```
-Matlab is succesfully set up, listing all data in global variable MOORPROC_G.
+MATLAB is successfully set up and all paths are loaded into the global variable `MOORPROC_G`.
 
-2. Check printed and manually logged microcat.log of lowered microcat againt CTD log 
-3. Create `cast2info.dat` file and check in bash/powershell terminal:
+#### 2. Log Verification
+Cross-reference the printed and manually logged `microcat.log` sheet against the official shipboard CTD log to verify cast times and serial numbers.
+
+#### 3. Create the `cast2info.dat` metadata file
+Verify the contents of the newly created file via a terminal (Bash or PowerShell):
 
 ```bash
-> cat C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc_calib\dy174\cal_dip\cast2info.dat
+> cat C:\(\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc_calib\dy174\cal_dip\cast2info.\)dat
 Mooring            = cast2
 Latitude           = 28 44.22 N
 Longitude          = 15 47.47 W
@@ -110,7 +124,9 @@ Columns            = z:instrument:serialnumber:deployment
  1800   337 3484   1
  2000   337 6835   1
 ```
-4. In bash/powershell terminal check that microcat data are in the right directory and renamed accordingly:
+
+#### 4. Confirm file renaming and directory paths
+Verify that the raw MicroCAT files are named correctly using instrument serial numbers and placed in the appropriate raw subdirectory:
 
 ```bash
 > ls  C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\raw\dy174\microcat_cal_dip\cast2\
@@ -155,10 +171,12 @@ Mode                 LastWriteTime         Length Name
 -a----        14/06/2024     22:05          46635 6835_cal_dip_data.xml
 -a----        14/06/2024     22:05           3176 6835_cal_dip_data.xmlcon
 ```
-5. In bach/powershell terminal check that ctd data are in the right directory:
+
+#### 5. Verify CTD Data Files
+In a terminal environment (Bash or PowerShell), confirm that the expected CTD data files are present in the target directory:
 
 ```bash
->ls C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\cruises\dy174\data\ctd\*002*
+> ls C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\cruises\dy174\data\ctd\*002*
     Directory: C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\cruises\dy174\data\ctd
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
@@ -169,55 +187,57 @@ Mode                 LastWriteTime         Length Name
 -a----        14/06/2024     22:05          19308 dcs_dy174_002.nc
 -a----        14/06/2024     22:05          24576 fir_dy174_002.nc
 ```
-6. In Matlab run `mc_call_caldip` and follow instruction in prombt to select cast, convert microcats to rodb format and/or (if rodb files are already created) make plots to compare to ctd data.
+
+#### 6. Process Caldip Data and Generate Initial Plots
+In MATLAB, execute `mc_call_caldip`. Follow the prompt instructions to select the cast number, convert the raw MicroCAT data to RODB format, or map existing records to figure visualizations.
 
 ```matlab
 >> mc_call_caldip
 Which cast number? 2
 write rodb files (1) or only make plots (0)?  1
-
 ```
 
-This functions outputs then relevent information into the prombt
-* Output from mload (ocp_hydro_matlab function) - which ctd file was loaded, version, etc
-* Which *info.cat was used
-* Which microcat raw data was processed and whether output rodbfile was created/overwritten
-* Planned deployment depth from *info.dat file
-* Any other warnings: e.g. `W A R N I N G: Record only starts after beginning of mooring deployment period: 
- Recorded time could be wrong!! ` - This is typicall as microcats are programmed to start logging during the CTD downcast and can be ignored.
-* The output directory and name of the output rodb file
+The function outputs execution milestones directly into the command prompt:
+* **mload Metadata:** Displays data from the `ocp_hydro_matlab` function (loaded file name, script version, etc.).
+* **Target Configurations:** Identifies the active `cast<cast_number>info.dat` configuration profile.
+* **Conversion Status:** Confirms which raw instrument records were processed, alongside their export/overwrite status.
+* **Target Deployments:** References planned instrument depths captured in the configuration file.
+* **Log Warnings:** Surfaced runtime warnings. For example:  
+  `W A R N I N G: Record only starts after beginning of mooring deployment period: Recorded time could be wrong!!`  
+  *Note: This is normal behavior since MicroCAT units are typically configured to begin logging during the initial CTD downcast; it can be safely ignored.*
+* **File Destinations:** Confirms final paths and file structures for exported RODB files.
 
-This script will also produce 4 plots for standard microcats. Figure 1 is created for each microcat on the cast and overplotted. Figures 34, 35 and 36 are the interesting once to assess for deployment:
+This execution loop automatically exports 4 separate plots for standard MicroCAT records. **Figure 1** overlays records from every instrument found on the cast. **Figures 34, 35, and 36** contain the key diagnostic metrics required to assess tool performance prior to deployment.
 
-<img width="2000" alt="Figures created by m_call_caldip" src="https://github.com/user-attachments/assets/a8aabd1e-949e-4f3a-ad4f-4f4311ec5051" />
+<img width="1000" alt="Figures created by m_call_caldip" src="https://github.com/user-attachments/assets/a8aabd1e-949e-4f3a-ad4f-4f4311ec5051" />
 
-You can now zoom in for depth, conductivity and temperature to access if the MC performs well at the depth you want to install it. The example below focuses on the stop at 1500m which is relevant for the MC at 1600m (6829, dashed pink line). The black solid lines show the two CTD sensors and the gray dashed lines frame the envelope which the MC measurements should be within to fulfil the accuracy criteria.
+Isolate specific diagnostic windows for depth, conductivity, and temperature to evaluate instrument stability at its targeted installation depth. The visualization below focuses on a calibration hold at 1500m, which maps to the proposed 1600m installation position for instrument `6829` (represented by the dashed pink line). 
 
-<img width="2000"  alt="Caldip results zoomed in to 1500m" src="https://github.com/user-attachments/assets/f2977151-124d-498b-a425-cee4e98ff9cd" />
+Solid black lines represent the primary and secondary shipboard CTD sensors. The dashed grey boundaries construct the operational envelope required to satisfy core data accuracy metrics.
 
-In this example for conductivity, instrument 6829 for 1600m (dashed pink line) performs poorly. The overall accuracy of the instrument should be check. If possible, all stops could be check to deploy the instrument in a depth with better performance (if pressure testing of the two instruments to be swapped allows).
+<img width="1000" alt="Caldip results zoomed in to 1500m" src="https://github.com/user-attachments/assets/f2977151-124d-498b-a425-cee4e98ff9cd" />
 
-7. To check the overall performance of the instruments you can run `mc_caldip_check` in Matlab
+In this baseline example for conductivity, instrument `6829` (dashed pink line) deviates significantly from the reference data. The baseline performance metrics for this specific physical package must be cross-checked. If field constraints permit, evaluate alternative sensor holds across different depths to identify a high-performance configuration window (provided structural pressure ratings for cross-swapped modules match up).
+
+#### 7. Run Comprehensive Metric Checks
+To check the overall performance statistics across every paired package, execute `mc_caldip_check` in MATLAB:
+
 ```matlab
 >> mc_caldip_check
 Which cast number? 2
 Which CTD sensors (1 or 2 [or blank to use already-selected primary])?) 
 Which CTD oxygen (1 or 2 [or blank to use already-selected primary])?
-
 ```
-Again, the prombt will list all relevant input files used by `mc_caldip_check`.
 
-Here you need to know which you primary sensor of the CTD is, if not already selected. Ask your CTD lead for that.
+The command window will print the absolute paths for all data sources tracked by the evaluation script. If your project's primary CTD instrumentation pair isn't automatically selected, confirm the active channel assignment with your shipboard CTD systems lead.
 
-Again, the prombt will list all relevant input files used by `mc_caldip_check`.
+The checking script summarizes variations as clean command text output accompanied by two graphical profiles. These profiles map the mean variations and standard deviations across standard CTD data streams to quantify hardware accuracy.
 
-The script provides you with statistic which are output as text and two summary figures, showing the mean and standard deviation of the difference between the instruments and CTD sensors which gives you and idea of the accuracy of the instrument.
+##### Figures
+<img width="800" alt="Caldip metric variance summary figures" src="https://github.com/user-attachments/assets/a352a8be-4507-4f2a-af0e-df74a19b544b" />
 
-#### Figures
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/a352a8be-4507-4f2a-af0e-df74a19b544b" />
-
-#### Statistics
-```
+##### Statistics
+```text
 Conductivity 
 Mean of all differences  0.00769 std  0.00993 Std err  0.00006 No of outliers 0 
  
@@ -228,10 +248,10 @@ Mean of all differences  0.00027 std  0.00101 Std err  0.00006 No of outliers 1
 Pressure 
 Mean of all differences  1.59076 std  5.05697 Std err  0.03938 No of outliers 0 
 
-CTD stats for deepeset 10 dbar: 
+CTD stats for deepest 10 dbar: 
 CTD mean temp (1,2)   2.5304   2.5302 
 CTD sdev temp (1,2)  0.00033  0.00021 
-CTD sensor mean and sdev diff tenperature  -0.00023  0.00017  
+CTD sensor mean and sdev diff temperature  -0.00023  0.00017  
 CTD mean cond (1,2)  32.6616  32.6614 
 CTD sdev cond (1,2)  0.00030  0.00020 
 CTD sensor mean and sdev diff conductivity -0.00020  0.00015  
@@ -284,7 +304,11 @@ Number Samples Depth  Test    Dif  St.D.       Dif  St.D.    Dif  St.D.    Dif  
   6835   31  2000  2032   0.0081   0.00558   0.0042   0.00604   2.1   0.2   NaN   NaN
 ```
 
-The criteria for a good performance of an instrument is: 
-good = temperature offset <0.01°C (0.005 in temp?), conductivity offset < 0.015 mS/cm, pressure offset variable
+The standard validation criteria for high-quality instrument performance are defined as:
+* **Temperature Offset:** < 0.01°C (or < 0.005°C depending on deployment specifics)
+* **Conductivity Offset:** < 0.015 mS/cm
+* **Pressure Offset:** Variable based on sensor type
 
-On average, 6829 is just within the accepted tolerance values for conductivity, however it performs poorly at its deployment depth. In the best case, it should be sent to service. If this is not possible, it should be swapped with an instrument that is performing better at the planned deployment depth of 6829, and at the same time 6829 should perform better on its newly allocated depth. Please note that in this example other instruments perform even worse and should be prioritise for service.
+On average, instrument `6829` is right at the edge of accepted tolerances for conductivity, but it performs poorly at its designated deployment depth. Ideally, it should be set aside for hardware service. If this is not possible, consider re-allocating it to a target depth where its performance envelope is more stable.
+
+> ⚠️ **Priority Note:** While instrument `6829` is borderline, notice that several other units in this cast (such as `4713` and `5978`) show vastly higher conductivity offsets (up to `0.1052 mS/cm`). If servicing resources or spare instruments are limited at sea, those worse-performing units must be prioritized for swap-out or maintenance ahead of `6829`.
