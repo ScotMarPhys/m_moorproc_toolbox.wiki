@@ -10,8 +10,7 @@ This toolbox provides MATLAB-based tools for processing real-time and delayed-mo
 * **[Toolbox Overview & Calibration Principles](Toolbox-Overview-&-Calibration-Principles)** – Scientific context and processing steps.
 * **[Directory Tree Standards](Directory-Tree-Standards)** – Where to place git repository, other software dependencies and data.
 * **[Git Repository Setup & Cloning](Git-Repository-Setup-&-Cloning)** – How to clone the code and standard branch policies.
-* **[Onboard Git Shift Workflow](Onboard-Git-Shift-Workflow)** – Suggested git workflow routine for at sea.
-* **[Toolbox Overview & Calibration Principles](Toolbox-Overview-&-Calibration-Principles)** – Scientific context, goals.
+* **[At-Sea Git Shift Workflow](At-Sea-Git-Shift-Workflow)** – Suggested git workflow routine for at sea.goals.
 
 ### 2. Matlab Setup
 * **[At-Home & Local Setup](At-Home-&-Local-Setup)** – Setting up MATLAB without using MEXEC.
