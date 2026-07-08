@@ -25,7 +25,7 @@ For moored CTD instruments (such as MicroCATs), calibration coefficients are obt
 ---
 
 ## 🧪 Biogeochemical & Delayed-Time Calibration
-For advanced sensors measuring variables such as **pH** and **Dissolved Oxygen**, calibration is handled in delayed time. 
+as biogeochemical sensors measuring variables such as **pH** and **dissolved oxygen** have a pressure drift which is lost as soon as the instrument is brought up, calibration is handled different. Here, a CTD cast in close proximitry of the mooring is performed after the mooring is deployed and before the mooring is recovered. Water samples are drawn if possible at the deployment depth of the sensor.
 
 * **Methodology:** Data is calibrated post-cruise by comparing sensor logs directly to discrete water samples collected from the rosette during pre-recovery and post-deployment CTD casts close to the mooring location.
 * **Future Standards:** While our long-term data management aims to fully align with **GOSNAP and GO-SHIP guidelines** for these sensors, these specific biogeochemical calibration workflows are **not yet integrated** into this MATLAB processing toolbox.
