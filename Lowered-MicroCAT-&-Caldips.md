@@ -97,6 +97,8 @@ MOORPROC_G contains:
 ```
 MATLAB is successfully set up and all paths are loaded into the global variable `MOORPROC_G`.
 
+> 💡 **Tip:** Now I follow the steps as set out in `<cruise>_m_moorproc_processing_caldip.docx` in [/Documents/logsheets_blank/](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/feature/pre_dy214_yk_improvements/Documents/logsheets_blank/).
+
 #### 2. Log Verification
 Cross-reference the printed and manually logged `microcat.log` sheet against the official shipboard CTD log to verify cast times and serial numbers.
 
