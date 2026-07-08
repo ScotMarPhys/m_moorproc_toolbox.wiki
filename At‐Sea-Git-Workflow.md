@@ -1,4 +1,4 @@
-# At‐Sea Git Shift Workflow
+# At‐Sea Git Workflow
 
 ```diff
 -TODO: Revise instructions below
