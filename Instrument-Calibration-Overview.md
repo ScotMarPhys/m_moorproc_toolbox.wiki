@@ -37,10 +37,10 @@ Regardless of the instrument, data moving through this toolbox generally follows
 
 ### Real-time processing – at-sea
 1. **Initial Processing Setup:** Creating the data processing metadata (.dat) files.
-2. **Raw Data Ingestion:** Downloading and archiving raw files from the instruments.
-3. **Format Conversion:** Converting raw instrument formats to standard Rapid Data Base (RDB) or NetCDF formats (Stage 1 processing).
-4. **Data Trimming:** Trimming deployment/recovery transients, generating basic statistics, and creating summary QA plots (Stage 2 processing).
+2. **Raw Data Ingestion:** Downloading, renaming and archiving raw files from the instruments into a standard directory structure (see [[Directory-Tree-Standards]]).
+3. **Format Conversion:** Converting raw instrument formats to standard rodb or NetCDF formats (stage 1 processing).
+4. **Data Trimming:** Trimming deployment/recovery transients, generating basic statistics, and creating summary quality assurence plots (stage 2 processing).
 
 ### Delayed-time processing – at-home
-5. **Calibration & Quality Control:** Applying caldip coefficients (where applicable) and flagging routines to the moored MicroCAT data (Delayed-time processing).
-6. **Data Gridding:** Interpolating data into a regularly gridded dataset for each mooring.
+5. **Calibration & Quality Control:** Applying caldip coefficients (where applicable) and flagging routines to the moored MicroCAT data after final calibration of CTD data.
+6. **Data Gridding:** Interpolating data into a regularly gridded dataset in space and time for each mooring and combine different mooring deployment periods.
