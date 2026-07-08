@@ -32,7 +32,7 @@ kristin@kolea:/data/pstar$ matlab &
 When MATLAB launches, you will be asked to choose between LADCP, moored, or CTD/underway processing. Enter `2` to select moored processing:
 
 ```matlab
-tunning sea startup
+running sea startup
 processing LADCP (1), moored (2), or CTD/underway only (0)?   2
 start year of this cruise?   2024
 DY174, 2024
