@@ -4,8 +4,8 @@ Calibration of mooring instruments is essential to obtain accurate physical and 
 
 ---
 
-## 🔬 Core Inter-Calibration Dips (CTD, Temperature, Conductivity)
-For moored CTD instruments (such as MicroCATs), calibration coefficients are obtained via **inter-calibration casts** (caldips) performed before deployment and after recovery.
+## 🔬 Caldips
+For moored CTD instruments (such as MicroCATs), calibration coefficients are obtained via calibration CTD casts (caldips) performed before deployment and after recovery.
 
 ### The Caldip Process
 1. **Mounting:** Moored instruments are physically attached to the shipboard CTD rosette frame.
