@@ -21,14 +21,17 @@ This page describes the steps to process lowered MicroCATs at sea prior to deplo
 
 ## Preparations
 
+* **Software Environment:** Ensure Matlab is open and set up. All relevant toolboxes should be added to your paths, and you should have a global variable `MOORPROC_G` containing all relevant directory information. To set Matlab up, follow the instructions [here](At-Home-&-Local-Setup).
 * **Metadata:** Ensure all metadata `info.dat` files are correctly created as described [here](Metadata-Files). The following file must be created:
   * `cast<cast_number>info.dat` in the directory `MOORPROC_G.moordatadir/proc_calib/<cruise>/cal_dip/`
-* **Data Input Folders:** Ensure input files are stored in the correct data folders. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
+* **Data Input Folders:** Ensure input files are stored in the correct data folders as set up in global Matlab variable `MOORPROC_G`. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
+  * **Raw MicroCAT:** Ensure the raw MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) from the calibration dip are stored in the directory `MOORPROC_G.moordatadir/raw/<cruise>/microcat_cal_dip/cast<cast_number>` (e.g., `.../cast2`). Create this directory if needed. Rename the raw `.cnv` files to `<serialnumber>_cal_dip_data.cnv` (e.g., `371234_cal_dip_data.cnv`).
   * **Current Cruise CTD:** Store the CTD files (`<cast_number>_raw.nc` and `<cast_number>_psal.nc`) from the current cruise in `MOORPROC_G.ctddatadir`. These files might be uncalibrated or in an intermediate calibration state.
   * **Previous Cruise CTD (optional):** Store pre-deployment CTD files from the previous cruise (`*_1hz.nc`, `*.ros`, and `*_align_ctm.cnv`) in `MOORPROC_G.basedir/cruises/<cruise>/data/ctd`. 
+    > 💡 **Note:** Here `<cruise>` refers to the cruise on which the CTD files were collected, not the current cruise. It should be consistent with [cruise_id.txt](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/cruise_id.csv).
+
     > 💡 **Note:** These files are required for delayed-mode processing only and can be skipped during the cruise. Staging them now ensures you have them readily available when you begin delayed-mode calibration later.
-  * **Raw MicroCAT:** Ensure the raw MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) from the calibration dip are stored in the directory `MOORPROC_G.moordatadir/raw/<cruise>/microcat_cal_dip/cast<cast_number>` (e.g., `.../cast2`). Create this directory if needed. Rename the raw `.cnv` files to `<serialnumber>_cal_dip_data.cnv` (e.g., `371234_cal_dip_data.cnv`).
-* **Software Environment:** Ensure MATLAB is open and set up. All relevant toolboxes should be added to your paths, and you should have a global variable `MOORPROC_G` containing all relevant directory information. To set Matlab up, follow the instructions [here](At-Home-&-Local-Setup).
+
 
 ### Placeholder & Variable Definitions
 
@@ -69,6 +72,7 @@ For each instrument, differences in conductivity, temperature, and pressure betw
 * **Environment:** This example is run on a local Windows PC—paths may differ slightly between machines, but the operational steps remain identical.
 
 #### 1. Start MATLAB and set up the toolbox
+You should see the following prombt text (directory path may differs) if Matlab is correctly set up:
 ```matlab
 >> osnap_atsea_startupfile
 start year of this cruise?   2024
