@@ -2,6 +2,14 @@
 
 This toolbox provides MATLAB-based tools for processing real-time and delayed-mode oceanographic instrument data from **OSNAP** and **RAPID** deep-water moorings. It handles data workflows all the way from raw instrument logs to final gridded and merged time-series.
 
+### 📥 Download this Wiki Locally
+
+To download, edit, or preview this entire wiki offline:
+
+```bash
+git clone https://github.com/ScotMarPhys/m_moorproc_toolbox.wiki.git
+```
+
 ---
 
 ## 🗺️ Wiki Navigation
