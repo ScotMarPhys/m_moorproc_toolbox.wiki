@@ -181,7 +181,7 @@ Mode                 LastWriteTime         Length Name
 ```
 
 #### 5. Verify CTD Data Files
-In a terminal environment (Bash or PowerShell), confirm that the expected CTD data files are present in the target directory:
+In a terminal environment (Bash or PowerShell), confirm that the expected CTD data files are present in the target directory - if not process CTD files or talks to CTD operator:
 
 ```bash
 > ls C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\cruises\dy174\data\ctd\*002*
