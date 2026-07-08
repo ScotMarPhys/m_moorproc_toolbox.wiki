@@ -6,7 +6,7 @@
 * [[Toolbox Overview & Calibration Principles]]
 * [[Directory Tree Standards]]
 * [[Git Repository Setup & Cloning]] 
-* [[Onboard Git Shift Workflow]]
+* [[At-Sea Git Shift Workflow]]
 
 #### 2. Matlab Setup
 * [[At-Home & Local Setup]] 
