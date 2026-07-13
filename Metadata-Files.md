@@ -6,10 +6,10 @@
 
 | **Name** | **Description** | **Example / Notes** |
 | :--- | :--- | :--- |
-| $cruise | Official cruise alphanumeric string | E.g., `jc238` |
+| `<cruise>` | Official cruise alphanumeric string | E.g., `jc238` |
 | **Project Deployment Period** | Iteration number of the overall project timeline. | OSNAP Period 1: 2014 (deploy) – 2015 (recover). |
 | **Mooring Deployment Period** | Specific iteration number for an individual mooring site. | Format: `07` (7th deployment). May not match project period. |
-| **Mooring ID** | Unique identifier string combining site, period, and year. | `<moor_name>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
+| **Mooring ID** `<moor>`| Unique identifier string combining site, period, and year. | `<moor_name>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
 | **Standard Instrument Codes** | Unique numerical identifier of instruments | Used to select instrument specific processing routines. For specific codes see table below |
 
 > 💡 **Note:** The mooring deployment period and project deployment period are not always the same. Some mooring sites were established later in the project history and will therefore have lower mooring deployment numbers. For OSNAP project details, see the [/metadata/cal_coef/osnap](https://github.com) documentation.
@@ -174,4 +174,4 @@ You must manually add the new cruise information to the following tracking sprea
 ### 3. Mooring ID and the associated deployment and recovery cruise identifier
 * **File:** `microcat_calib_cruise.csv`
 * **Action Required:** Open [microcat_calib_cruise.csv](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/microcat_calib_cruise.csv) and append the unique mooring configuration details.
-* **Data Fields:**  listing the Mooring ID `<moor>_<deployment_id>_<year_of_deployment>` with the unique integer identifyer of the deployment and recovery cruise given in [cruise_id.csv](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/cruise_id.csv).
+* **Data Fields:**  listing the Mooring ID `<moor_name>_<deployment_id>_<year_of_deployment>` with the unique integer identifyer of the deployment and recovery cruise given in [cruise_id.csv](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/cruise_id.csv).
