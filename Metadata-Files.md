@@ -131,7 +131,7 @@ When resolving the exact landing positions of a mooring on the seafloor, two tex
 * **Directory Path:** `<reportdir>/moor_positions/`
 
 #### File A: Triangulation Timing Log (Mandatory Input)
-* **Filename Pattern:** `<moor_name>_times.txt`
+* **Filename Pattern:** `<moor>_times.txt`
 * **Action required:** Create a new file for each mooring deployment.
 * **Format Requirements:** Standard space-separated integers and floats.
 * **Syntax structure:** `YYYY MM DD HH MM SS range depth`
