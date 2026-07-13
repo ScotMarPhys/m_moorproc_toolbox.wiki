@@ -147,6 +147,11 @@ Mode                 LastWriteTime         Length Name
 -a----        14/06/2024     22:05          71560 3484_cal_dip_data.asc
 -a----        14/06/2024     22:05          72647 3931_cal_dip_data.asc
 -a----        14/06/2024     22:05          71114 4713_cal_dip_data.asc
+```
+<details>
+<summary><b>Click to show full log...</b></summary>
+
+```bash
 -a----        14/06/2024     22:05          33995 4713_cal_dip_data.cap
 -a----        14/06/2024     22:05          71110 4797_cal_dip_data.asc
 -a----        14/06/2024     22:05          33991 4797_cal_dip_data.cap
@@ -182,6 +187,7 @@ Mode                 LastWriteTime         Length Name
 -a----        14/06/2024     22:05          46635 6835_cal_dip_data.xml
 -a----        14/06/2024     22:05           3176 6835_cal_dip_data.xmlcon
 ```
+</details>
 
 #### 5. Verify CTD Data Files
 In a terminal environment (Bash or PowerShell), confirm that the expected CTD data files are present in the target directory - if not process CTD files or ask CTD operator to do so:
