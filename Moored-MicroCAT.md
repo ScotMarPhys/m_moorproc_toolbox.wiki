@@ -67,4 +67,103 @@ The script writes the output directories and stores:
 * data overview sheet including basic statistics `stage2_log_<moor>.log` in `<MOORPROC_G.moordatadir>/proc/$moor/microcat/`.
 * summary plots, including 2-day low-pass plots in `<MOORPROC_G.reportdir>/datareports/figs/stage2/`. 
 
-> 💡 **Tip:** Before running, check that the deployment time and recovery time are accurate in the corresponding $<MOORPROC_G.moordatadir>/proc/<moor>/<moor>info.dat file.
+> 💡 **Tip:** Before running, check that the deployment time and recovery time are accurate in the corresponding `<moor>info.dat` file.
+
+## At-Sea - Practical Example in MATLAB
+
+* **Scenario:** An imaginary OSNAP cruise (`DY174`) taking place in 2024. The mooring is the imaginary `ebh3_15_2022`.
+* **Environment:** This example is run on a local Windows PC—paths may differ slightly between machines, but the operational steps remain identical.
+
+#### 1. Start MATLAB and set up the toolbox
+You should see the following prombt text (directory path may differs) if Matlab is correctly set up:
+```matlab
+>> osnap_atsea_startupfile
+start year of this cruise?   2024
+DY174, 2024
+-----------------------------------------------------------------------------------------------
+ran the dy174 setup file to open the paths to
+C:\Users\sa07kb\Projects\Moor_Data_Proc\programs\repos_github\m_moorproc_toolbox
+C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings
+C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\cruises\dy174\data\ctd
+MOORPROC_G contains:
+         cruise: 'dy174'
+     cruise_ctd: 'dy174'
+        project: 'OSNAP'
+       location: 'atsea'
+        basedir: 'C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap'
+           YEAR: 2024
+       operator: 'sams\sa07kb'
+      cruisedir: 'C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\cruises\dy174'
+     ctddatadir: 'C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\cruises\dy174\data\ctd'
+      reportdir: 'C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\cruises\dy174\report_tables'
+    moordatadir: 'C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings'
+```
+MATLAB is successfully set up and all paths are loaded into the global variable `MOORPROC_G`.
+
+> 💡 **Tip:** Now I follow the steps as set out in `<cruise>_m_moorproc.docx` in [/Documents/logsheets_blank/](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/feature/pre_dy214_yk_improvements/Documents/logsheets_blank/).
+
+#### 2. Confirm file renaming and directory paths
+Verify that the raw MicroCAT files are named correctly using instrument serial numbers and placed in the appropriate raw subdirectory:
+
+```bash
+> ls C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\raw\dy174\microcat\
+    Directory: C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\raw\dy174\microcat
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a----        14/06/2024     11:05         374555 10517_data.cnv
+-a----        14/06/2024     11:05         211239 10517_data.xml
+-a----        14/06/2024     11:05           3941 10517_data.xmlcon
+-a----        14/06/2024     11:05         374468 10519_data.cnv
+-a----        14/06/2024     11:05         211188 10519_data.xml
+-a----        14/06/2024     11:05           3940 10519_data.xmlcon
+-a----        14/06/2024     11:05         960403 3209_data.asc
+-a----        14/06/2024     11:05         960247 3229_data.asc
+-a----        14/06/2024     11:05         589171 6128_data.xml
+-a----        14/06/2024     11:05           3178 6128_data.xmlcon
+-a----        14/06/2024     11:05        1052980 6820_data.cnv
+-a----        14/06/2024     11:05         588989 6820_data.xml
+-a----        14/06/2024     11:05           3179 6820_data.xmlcon
+...
+```
+
+#### 3. Create the `abh3_15_2022info.dat` metadata file
+Verify the contents of the newly created file via a terminal (Bash or PowerShell):
+
+```bash
+cat C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\ebh3_15_2022info.dat
+Mooring              = ebh3_15_2022
+WaterDepth           = 1421
+Start_Date           = 2022/02/27
+Start_Time           = 18:30
+End_Date             = 2024/03/30
+End_Time             = 08:00
+Latitude             = 27 48.45 N
+Longitude            = 13 44.86 W
+MagDeviation         = -3.2
+Columns              = z:instrument:serialnumber
+     50      337   6821
+     50      375   2034
+     50      348   1114002
+    100      337   6825
+    100      375   2035
+    175      337   6820
+    200      335   12999
+    250      337   10716
+    325      337   4466
+    400      337   6128
+    400      335   12911
+    400      348   1114001
+    500      370   9427
+    500      337   5785
+    600      337   5772
+    700      337   5765
+    800      337   4306
+    800      335   10547
+    800      370   9435
+   1000      337   3933
+   1000      370   11024
+   1200      337   3900
+   1300      370   13482
+   1400      337   3252
+   1400      335   10546
+```
