@@ -9,7 +9,7 @@
 | $cruise | Official cruise alphanumeric string | E.g., `jc238` |
 | **Project Deployment Period** | Iteration number of the overall project timeline. | OSNAP Period 1: 2014 (deploy) – 2015 (recover). |
 | **Mooring Deployment Period** | Specific iteration number for an individual mooring site. | Format: `07` (7th deployment). May not match project period. |
-| **Mooring ID** | Unique identifier string combining site, period, and year. | `<moor>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
+| **Mooring ID** | Unique identifier string combining site, period, and year. | `<moor_name>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
 | **Standard Instrument Codes** | Unique numerical identifier of instruments | Used to select instrument specific processing routines. For specific codes see table below |
 
 > 💡 **Note:** The mooring deployment period and project deployment period are not always the same. Some mooring sites were established later in the project history and will therefore have lower mooring deployment numbers. For OSNAP project details, see the [/metadata/cal_coef/osnap](https://github.com) documentation.
@@ -77,8 +77,8 @@ Columns            = z:instrument:serialnumber:deployment
 
 Every individual mooring deployment requires a unique deployment anchor file to initiate the processing pipeline.
 
-* **Directory Path:** `<moordatadir>/proc/<moorname>/`
-* **Filename Pattern:** `<mooring_id>info.dat` (e.g., `rteb1_07_2022info.dat`)
+* **Directory Path:** `<moordatadir>/proc/<moor>/`
+* **Filename Pattern:** `<moor>info.dat` (e.g., `rteb1_07_2022info.dat`)
 * **Action required:** Created a new file for each recovered mooring.
 * **Purpose:** Contains metadata for the mooring position (longitude, latitude, water depth), mean magnetic deviation for full deployment period, the unique mooring deployment period number, nominal sensor depths, and tracking serial numbers for each instrument.
 
@@ -131,7 +131,7 @@ When resolving the exact landing positions of a mooring on the seafloor, two tex
 * **Directory Path:** `<reportdir>/moor_positions/`
 
 #### File A: Triangulation Timing Log (Mandatory Input)
-* **Filename Pattern:** `<moor>_times.txt`
+* **Filename Pattern:** `<moor_name>_times.txt`
 * **Action required:** Create a new file for each mooring deployment.
 * **Format Requirements:** Standard space-separated integers and floats.
 * **Syntax structure:** `YYYY MM DD HH MM SS range depth`
@@ -142,7 +142,7 @@ When resolving the exact landing positions of a mooring on the seafloor, two tex
 * **Format Requirements:** Decimal degrees format (North/East entries).
 * **Syntax structure:** `<moor> lat lon`
 
-> ⚠️ **Important:** Ensure that the `<moor>` prefix string used in the filename of your timing log matches the exact string entry inside the target list file. E.g. `rteb1`.
+> ⚠️ **Important:** Ensure that the `<moor>` prefix string used in the filename of your timing log matches the exact string entry inside the target list file. E.g. `rteb1_07_2022`
 
 ---
 
