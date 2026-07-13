@@ -51,6 +51,9 @@ Lowered MicroCAT processing after the shipboard calibration casts is performed b
 >> mc_caldip_check
 ```
 
+
+>💡 **Tip:** Input and output paths and filenames are set in `moor_inoutpaths.m` under `microcat_cal_dip`.
+
 #### mc_call_caldip
 The script `<progdir>/stage1/microcat/mc_call_caldip.m` loads:
 1. The raw MicroCAT data located in `<moordatadir>/raw/<cruise>/microcat_cal_dip/cast<cast_number>/` 
