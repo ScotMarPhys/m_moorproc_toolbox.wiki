@@ -26,7 +26,7 @@ This page describes the steps to process lowered MicroCATs at sea prior to deplo
   * `cast<cast_number>info.dat` in the directory `MOORPROC_G.moordatadir/proc_calib/<cruise>/cal_dip/`
 * **Data Input Folders:** Ensure input files are stored in the correct data folders as set up in global Matlab variable `MOORPROC_G`. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
   * **Raw MicroCAT:** Ensure the raw MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) from the calibration dip are stored in the directory `MOORPROC_G.moordatadir/raw/<cruise>/microcat_cal_dip/cast<cast_number>` (e.g., `.../cast2`). Create this directory if needed. Rename the raw `.cnv` files to `<serialnumber>_cal_dip_data.cnv` (e.g., `371234_cal_dip_data.cnv`).
-  * **Current Cruise CTD:** Store the CTD files (`<cast_number>_raw.nc` and `<cast_number>_psal.nc`) from the current cruise in `MOORPROC_G.ctddatadir`. These files might be uncalibrated or in an intermediate calibration state.
+  * **Current Cruise CTD:** Store the CTD files (`<cast_number>_raw.nc` and `<cast_number>_psal.nc`) from the current cruise in `MOORPROC_G.ctddatadir`. These files might be uncalibrated or in an intermediate calibration state. If files are not yet created by the ocp_hydro_matlab toolbox, process CTD files or ask CTD operator to do so.
   * **Previous Cruise CTD (optional):** Store pre-deployment CTD files from the previous cruise (`*_1hz.nc`, `*.ros`, and `*_align_ctm.cnv`) in `MOORPROC_G.basedir/cruises/<cruise>/data/ctd`. 
     > 💡 **Note:** Here `<cruise>` refers to the cruise on which the CTD files were collected, not the current cruise. It should be consistent with [cruise_id.txt](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/cruise_id.csv).
 
@@ -181,7 +181,7 @@ Mode                 LastWriteTime         Length Name
 ```
 
 #### 5. Verify CTD Data Files
-In a terminal environment (Bash or PowerShell), confirm that the expected CTD data files are present in the target directory - if not process CTD files or talks to CTD operator:
+In a terminal environment (Bash or PowerShell), confirm that the expected CTD data files are present in the target directory - if not process CTD files or ask CTD operator to do so:
 
 ```bash
 > ls C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\cruises\dy174\data\ctd\*002*
