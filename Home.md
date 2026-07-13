@@ -23,7 +23,7 @@ git clone https://github.com/ScotMarPhys/m_moorproc_toolbox.wiki.git
 ### 2. Matlab Setup
 * **[At-Home & Local Setup](At-Home-&-Local-Setup)** – Setting up MATLAB without using MEXEC.
 * **[At-Sea Setup](At-Sea-Setup)** - Setting up MATLAB using MEXEC.
-* *** [Customising Paths and Functions](Customising-Paths-and-Functions)** - How to customise matlab path and function within the toolbox.
+* **[Customising Paths and Functions](Customising-Paths-and-Functions)** - How to customise matlab path and function within the toolbox.
 
 ### 3. Metadata Configuration & Inputs
 * **[Metadata Files](Metadata-Files)** 
