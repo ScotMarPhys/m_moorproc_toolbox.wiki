@@ -330,13 +330,13 @@ This routine runs an automatic despiking algorithm. If spikes are identified for
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/ab12964d-e00c-44d6-8244-93d09497eb76" />
 
-A summary of the despiking (auto and manually) will be saved in the stage 2 log with the data.
-
 The routine will also create a summary plot showing all data for visual verification and potential manual despiking. 
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/439dbc1d-9574-4881-b822-095235b53de9" />
 
-And it will create final figures showing the raw and 2-day low-pass filtered data which will be saved as .png and .fig in `<MOORPROC_G.reportdir>/datareports/figs/stage2/` for reference:
+A summary stage 2 log listing the processing steps and whether manual despiking was applied will be saved in the processed data directory.
+
+Final figures showing the despiked raw and 2-day low-pass filtered data which will be saved as .png and .fig in `<MOORPROC_G.reportdir>/datareports/figs/stage2/` for reference:
 
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/04fabdfb-b0f5-4c48-8e20-93a64a88d65e" />
 
