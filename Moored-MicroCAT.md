@@ -336,7 +336,7 @@ The routine will also create a summary plot showing all data for visual verifica
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/439dbc1d-9574-4881-b822-095235b53de9" />
 
-And it will create final figures showing the raw and 2-day low-pass filtered data which will be saved in `<MOORPROC_G.reportdir>/datareports/figs/stage2/`:
+And it will create final figures showing the raw and 2-day low-pass filtered data which will be saved as .png and .fig in `<MOORPROC_G.reportdir>/datareports/figs/stage2/` for reference:
 
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/04fabdfb-b0f5-4c48-8e20-93a64a88d65e" />
 
