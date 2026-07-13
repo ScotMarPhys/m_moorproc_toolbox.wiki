@@ -22,12 +22,7 @@ This page describes the first two steps to process moored MicroCATs after recove
 * **Metadata:** Ensure all metadata `info.dat` files are correctly created as described [here](Metadata-Files). The following file must be created:
   * `<moor_id>info.dat` in the directory `MOORPROC_G.moordatadir/proc/<moor>/`
 * **Data Input Folders:** Ensure input files are stored in the correct data folders as set up in global Matlab variable `MOORPROC_G`. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
-  * **Raw MicroCAT:** Ensure the raw MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) from the calibration dip are stored in the directory `MOORPROC_G.moordatadir/raw/<cruise>/microcat_cal_dip/cast<cast_number>` (e.g., `.../cast2`). Create this directory if needed. Rename the raw `.cnv` files to `<serialnumber>_cal_dip_data.cnv` (e.g., `371234_cal_dip_data.cnv`).
-  * **Current Cruise CTD:** Store the CTD files (`<cast_number>_raw.nc` and `<cast_number>_psal.nc`) from the current cruise in `MOORPROC_G.ctddatadir`. These files might be uncalibrated or in an intermediate calibration state. If files are not yet created by the ocp_hydro_matlab toolbox, process CTD files or ask CTD operator to do so.
-  * **Previous Cruise CTD (optional):** Store pre-deployment CTD files from the previous cruise (`*_1hz.nc`, `*.ros`, and `*_align_ctm.cnv`) in `MOORPROC_G.basedir/cruises/<cruise>/data/ctd`. 
-    > 💡 **Note:** Here `<cruise>` refers to the cruise on which the CTD files were collected, not the current cruise. It should be consistent with [cruise_id.txt](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/cruise_id.csv).
-
-    > 💡 **Note:** These files are required for delayed-mode processing only and can be skipped during the cruise. Staging them now ensures you have them readily available when you begin delayed-mode calibration later.
+  * **Raw MicroCAT:** Ensure the raw moored MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) are stored in the directory `MOORPROC_G.moordatadir/raw/<cruise>/microcat/`. Create this directory if needed. Rename the raw files to `<serialnumber>_data` (e.g., `10519_data.cnv`).
 
 
 ### Placeholder & Variable Definitions
