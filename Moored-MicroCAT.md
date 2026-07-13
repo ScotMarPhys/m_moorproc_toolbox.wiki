@@ -51,7 +51,7 @@ Moored MicroCAT processing after the mooring recovery is performed by calling tw
 >💡 **Tip:** Input and output paths and filenames are set in `moor_inoutpaths.m` under `microcat`.
 
 ####  mc_call_2.m
-The scrip mc_call_2.m converts the raw data to RDB formatted file for an entire mooring (stage 1 processing). 
+The scrip mc_call_2.m converts the raw data to RDB formatted file for an entire mooring (stage 1 processing) by calling the function `microcat2rodb`. 
 
 The script `<MOORPROC_G.progdir>/stage1/microcat/mc_call_2.m` loads:
 * The raw MicroCAT data located in `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/` (or `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>/`, either option works)
@@ -227,7 +227,7 @@ Columns              = z:instrument:serialnumber
 </details>
 
 #### 4. Stage 1 processing: Convert instrument raw data to raw rodb format
-In MATLAB, execute `mc_call_2`. Follow the prompt instructions to select the cast number, convert the raw MicroCAT data to RODB format, or map existing records to figure visualizations.
+To run stage 1 processing for the moored MicroCAT data after recovery run `mc_call_2`. 
 
 ```matlab
 >> mc_call_2
@@ -256,7 +256,20 @@ writing data to C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\
 Press any key to continue: 
 ```
 
-For each instrument, the script generates a raw data plot for visual inspection. Use this to get a first idea of the data quality and note down any comments on your logsheet. Afterward, click inside the MATLAB command window to make it active and press any key to continue with the next MicroCAT rodb conversion.
+The prompt will show the full input and output data paths to ensure you are processing the correct data.
+
+For each instrument, the script generates a raw data plot for visual inspection:
+* Use this to get a first idea of the data quality and note down any comments on your logsheet. 
+* Check that the deployment and recovery periods set in `ebh3_15_2022info.dat` are consistent with the pressure data (adjust if needed).
+* Warnings might occur, such as: `W A R N I N G: Record already ends before end of mooring deployment period: Recorded time could be wrong!!`. If you have already checked your deployment/recovery times, this might indicate that the instrument ran out of battery before recovery or that another issue occurred which requires further investigation.
+
+Afterward, click inside the MATLAB command window to make it active and press any key to continue with the next MicroCAT RODB conversion.
+
+Once all MicroCATs on the mooring have been processed, use the notes you took to add any additional comments to the stage 1 log:
+
+```matlab
+Enter additional comment to be save in Log file:
+```
 
 Example figure for MicroCAT:
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/0cafbeb7-95ed-4470-8b97-43e1fcbcd1fa" />
