@@ -20,7 +20,7 @@ This page describes the first two steps to process moored MicroCATs after recove
 
 * **Software Environment:** Ensure Matlab is open and set up. All relevant toolboxes should be added to your paths, and you should have a global variable `MOORPROC_G` containing all relevant directory information. To set Matlab up, follow the instructions [here](At-Home-&-Local-Setup).
 * **Metadata:** Ensure all metadata `info.dat` files are correctly created as described [here](Metadata-Files). The following file must be created:
-  * `<moor>info.dat` in the directory `MOORPROC_G.moordatadir/proc/<moor>/`
+  * `<moor_id>info.dat` in the directory `MOORPROC_G.moordatadir/proc/<moor>/`
 * **Data Input Folders:** Ensure input files are stored in the correct data folders as set up in global Matlab variable `MOORPROC_G`. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
   * **Raw MicroCAT:** Ensure the raw MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) from the calibration dip are stored in the directory `MOORPROC_G.moordatadir/raw/<cruise>/microcat_cal_dip/cast<cast_number>` (e.g., `.../cast2`). Create this directory if needed. Rename the raw `.cnv` files to `<serialnumber>_cal_dip_data.cnv` (e.g., `371234_cal_dip_data.cnv`).
   * **Current Cruise CTD:** Store the CTD files (`<cast_number>_raw.nc` and `<cast_number>_psal.nc`) from the current cruise in `MOORPROC_G.ctddatadir`. These files might be uncalibrated or in an intermediate calibration state. If files are not yet created by the ocp_hydro_matlab toolbox, process CTD files or ask CTD operator to do so.
@@ -34,9 +34,9 @@ This page describes the first two steps to process moored MicroCATs after recove
 
 | Variable | Description | Example / Usage |
 | :--- | :--- | :--- |
-|`<moor>` | Name of mooring site | e.g., `rteb1` |
+|`<moor_name>` | Name of mooring site | e.g., `rteb1` |
 | **Mooring Deployment Period** | Specific iteration number for an individual mooring site. | Format: `07` (7th deployment) |
-| `<moor_id>` | Unique identifier string combining mooring name, period, and year. | `<moor>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
+| `<moor>` | Unique identifier string combining mooring name, period, and year. | `<moor_name>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
 | `<cruise>` | The identifier code for the specific research cruise. | `JR238` or `DY181` |
 | `<serialnumber>` | The unique factory serial number of the instrument. | e.g., `371234` |
 
