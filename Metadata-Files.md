@@ -157,7 +157,7 @@ For delayed-time processing, you must update the global metadata files stored di
 For each new project deployment period, create a new file containing the deployment depths of each instrument used. 
 
 * **Filename Pattern**: `osnapX_deploymentdepths.dat`, where `X` refers to project deployment period.
-* **Purpose:** Lists all the instruments on every mooring deployed within the deployment period X. Can be created by using the `<mooring_id>info.dat` file for the respected moorings in `<moordatadir>/proc/<mooring_id>/`.
+* **Purpose:** Lists all the instruments on every mooring deployed within the deployment period X. Can be created by using the `<moor>info.dat` file for the respected moorings in `<moordatadir>/proc/<moor>/`.
 * **Example:** [osnap7_deploymentdepths.dat](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/main/metadata/cal_coef/osnap/osnap7_deploymentdepths.dat)
 
 
