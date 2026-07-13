@@ -99,11 +99,12 @@ projects/
 │   ├── raw/                                # Raw instrument downloads segregated by cruise
 │   │   └── <cruise>/
 │   │       ├── clock_offset.dat            # Shared offset records
-│   │       ├── microcat/                   # Unprocessed Microcat records
+│   │       ├── microcat/                   # Unprocessed moored MicroCAT instrument files
+|   |      (|   └── <moor>/                 # optional - you can store raw instrument files in a mooring-id-subdirectory)  
 │   │       ├── microcat_cal_dip/
 │   │       │   └── cast<cast>/             # Raw data from specific CTD alignment dips
 │   │       ├── nor/    [or nortek/]        # Unprocessed Nortek files
-│   │       │   └── <moor>_filenames.txt    # Tracking list of source files %not sure if we need this
+│   │      (|   └── <moor>/                 # optional - you can store raw instrument files in a mooring-id-subdirectory)
 │   │       ├── seagauge/                   # Raw bottom pressure recorder files
 │   │       ├── adcp/   [or adp/]           # Raw Acoustic Doppler Current Profiler files (RDI)
 │   │       └── adcp_S55/                   # Raw specialized ADCP files (Signature S55 ADCP)
