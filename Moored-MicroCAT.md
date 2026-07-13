@@ -57,7 +57,9 @@ The script `<MOORPROC_G.progdir>/stage1/microcat/mc_call_2.m` loads:
 * The raw MicroCAT data located in `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/` (or `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>/`, either option works)
 * The mooring specific metadata file `<moor>info.dat` located in `<MOORPROC_G.moordatadir>/proc/<moor>/`.
 
-The script writes the output directory and stores raw rodb files `moor_<serialnumber>.raw` and any output from the raw2rodb conversion (`stage1_log_<moor>.log`) in `<MOORPROC_G.moordatadir>/proc/$moor/microcat/`.
+The script writes the output directory and stores 
+* raw rodb files `moor_<serialnumber>.raw` and any output from the raw2rodb conversion (`stage1_log_<moor>.log`) in `<MOORPROC_G.moordatadir>/proc/$moor/microcat/`.
+* plots for each instrument `` in 
 
 ####  microcat_raw2use_003_with_ODO.m
 The scrip `microcat_raw2use_003_with_ODO.m` is loading the stage 1 files and generates stage 2 files, with launching and recovery periods removed.
@@ -103,7 +105,7 @@ MATLAB is successfully set up and all paths are loaded into the global variable 
 > 💡 **Tip:** Now I follow the steps as set out in `<cruise>_m_moorproc.docx` in [/Documents/logsheets_blank/](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/feature/pre_dy214_yk_improvements/Documents/logsheets_blank/).
 
 #### 2. Confirm file renaming and directory paths
-Verify that the raw MicroCAT files are named correctly using instrument serial numbers and placed in the appropriate raw subdirectory:
+Verify that the raw MicroCAT files are named correctly using instrument serial numbers and placed in the appropriate raw subdirectory (bash or PowerShell):
 
 ```bash
 > ls C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\raw\dy174\microcat\
@@ -113,7 +115,7 @@ Verify that the raw MicroCAT files are named correctly using instrument serial n
 -a----        14/06/2024     11:05           3941 10517_data.xmlcon
 ```
 <details>
-<summary><b>Click to show full log...</b></summary>
+<summary><b>Click to show more/less lines...</b></summary>
 
 ```bash
 -a----        14/06/2024     11:05         374468 10519_data.cnv
@@ -177,7 +179,7 @@ Verify that the raw MicroCAT files are named correctly using instrument serial n
 
 
 #### 3. Create the `abh3_15_2022info.dat` metadata file
-Verify the contents of the newly created file via a terminal (Bash or PowerShell):
+Verify the contents of the newly created file via a terminal (bash or PowerShell):
 
 ```bash
 cat C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\ebh3_15_2022info.dat
@@ -195,7 +197,7 @@ Columns              = z:instrument:serialnumber
      50      375   2034
 ```
 <details>
-<summary><b>Click to show full ebh3_15_2022...</b></summary>
+<summary><b>Click to show more/less lines...</b></summary>
 
 ```bash
      50      348   1114002
@@ -223,3 +225,42 @@ Columns              = z:instrument:serialnumber
    1400      335   10546
 ```
 </details>
+
+#### 4. Stage 1 processing: Convert instrument raw data to raw rodb format
+In MATLAB, execute `mc_call_2`. Follow the prompt instructions to select the cast number, convert the raw MicroCAT data to RODB format, or map existing records to figure visualizations.
+
+```matlab
+>> mc_call_2
+mooring deployment (e.g. ebh2_15_2022) to process:   ebh3_15_2022
+C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\ebh3_15_2022info.dat
+C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\ebh3_15_2022info.dat
+processing microcat serial number 6821
+Overwriting previous file.
+loading C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\raw\dy174\microcat\6821_data.cnv
+C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\ebh3_15_2022info.dat
+C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\ebh3_15_2022info.dat
+
+z =
+
+    50
+
+data begin detected
+Convert datastr into numbers
+
+cnv =
+
+     1
+
+toffset : 0
+writing data to C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\microcat\ebh3_15_2022_6821.raw
+Press any key to continue: 
+```
+
+For each instrument, the script generates a raw data plot for visual inspection. Use this to get a first idea of the data quality and note down any comments on your logsheet. Afterward, click inside the MATLAB command window to make it active and press any key to continue with the next MicroCAT rodb conversion.
+
+Example figure for MicroCAT:
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/0cafbeb7-95ed-4470-8b97-43e1fcbcd1fa" />
+
+Example figure for ODO:
+<img width="1000"  alt="image" src="https://github.com/user-attachments/assets/34f80041-a1b3-40f9-aea9-ee32d3e4ae6a" />
+
