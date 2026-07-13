@@ -27,7 +27,7 @@ This page describes the first two steps to process moored MicroCATs after recove
   * `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/` or
   * `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>`
 
-
+---
 ### Placeholder & Variable Definitions
 
 | Variable | Description | Example / Usage |
@@ -71,10 +71,14 @@ The script writes the output directories and stores:
 
 > 💡 **Tip:** Before running, check that the deployment time and recovery time are accurate in the corresponding `<moor>info.dat` file.
 
+---
+
 ## At-Sea - Practical Example in MATLAB
 
 * **Scenario:** An imaginary OSNAP cruise (`DY174`) taking place in 2024. The mooring is the imaginary `ebh3_15_2022`.
 * **Environment:** This example is run on a local Windows PC—paths may differ slightly between machines, but the operational steps remain identical.
+
+---
 
 #### 1. Start MATLAB and set up the toolbox
 You should see the following prombt text (directory path may differs) if Matlab is correctly set up:
@@ -103,6 +107,8 @@ MOORPROC_G contains:
 MATLAB is successfully set up and all paths are loaded into the global variable `MOORPROC_G`.
 
 > 💡 **Tip:** Now I follow the steps as set out in `<cruise>_m_moorproc.docx` in [/Documents/logsheets_blank/](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/feature/pre_dy214_yk_improvements/Documents/logsheets_blank/).
+
+---
 
 #### 2. Confirm file renaming and directory paths
 Verify that the raw MicroCAT files are named correctly using instrument serial numbers and placed in the appropriate raw subdirectory (bash or PowerShell):
@@ -177,6 +183,7 @@ Verify that the raw MicroCAT files are named correctly using instrument serial n
 ```
 </details>
 
+---
 
 #### 3. Create the `abh3_15_2022info.dat` metadata file
 Verify the contents of the newly created file via a terminal (bash or PowerShell):
@@ -226,6 +233,8 @@ Columns              = z:instrument:serialnumber
 ```
 </details>
 
+---
+
 #### 4. Stage 1 processing: Convert instrument raw data to raw rodb format
 To run stage 1 processing for the moored MicroCAT data after recovery run `mc_call_2`. 
 
@@ -265,7 +274,7 @@ For each instrument, the script generates a raw data plot for visual inspection:
 
 Afterward, click inside the MATLAB command window to make it active and press any key to continue with the next MicroCAT RODB conversion.
 
-Once all MicroCATs on the mooring have been processed, use the notes you took to add any additional comments to the stage 1 log:
+Once all MicroCATs on the mooring have been processed, use the notes you took to add any additional comments to the stage 1 log directly into the MATLAB prompt:
 
 ```matlab
 Enter additional comment to be save in Log file:
@@ -276,4 +285,63 @@ Example figure for MicroCAT:
 
 Example figure for ODO:
 <img width="1000"  alt="image" src="https://github.com/user-attachments/assets/34f80041-a1b3-40f9-aea9-ee32d3e4ae6a" />
+
+---
+
+#### 5. Stage 2 processing
+Before running `microcat_raw2use_003_with_ODO`, ensure that the deployment and recovery times in `ebh3_15_2022info.dat` are accurate, based on the information gained from stage 1 processing. Call `microcat_raw2use_003_with_ODO` in MATLAB and follow the instructions in the prompt.
+
+```matlab
+>> microcat_raw2use_003_with_ODO
+mooring deployment (e.g. ebh2_15_2022) to process:   ebh3_15_2022
+C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\ebh3_15_2022info.dat
+plotting
+C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\microcat\ebh3_15_2022_6821.raw
+cut off launching and recovery period
+ddspike
+standard deviation =0.22555
+loop: 1;  spikes: 0
+standard deviation =0.22555
+loop: 2;  spikes: 0
+standard deviation =0.22555
+loop: 3;  spikes: 0
+standard deviation =0.23724
+loop: 1;  spikes: 0
+standard deviation =0.23724
+loop: 2;  spikes: 0
+standard deviation =0.23724
+loop: 3;  spikes: 0
+standard deviation =1.12
+loop: 1;  spikes: 4
+standard deviation =1.1514
+loop: 2;  spikes: 4
+standard deviation =1.1514
+loop: 3;  spikes: 4
+Manual editing for plotting required? 0=no, 1=yes: 0
+ fill time gaps  with dummy
+ write output to logfile
+writing data to C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\microcat\ebh3_15_2022_6821.use
+pause (press any key to continue)
+```
+
+Again, all input and output files are shown with full paths, including individual processing steps for each instrument.
+
+This routine runs an automatic despiking algorithm. If spikes are identified for a variable, the script will generate a plot highlighting the marked spikes:
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/ab12964d-e00c-44d6-8244-93d09497eb76" />
+
+A summary of the despiking (auto and manually) will be saved in the stage 2 log with the data.
+
+The routine will also create a summary plot showing all data for visual verification and potential manual despiking. 
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/439dbc1d-9574-4881-b822-095235b53de9" />
+
+And it will create final figures showing the raw and 2-day low-pass filtered data which will be saved in `<MOORPROC_G.reportdir>/datareports/figs/stage2/`:
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/04fabdfb-b0f5-4c48-8e20-93a64a88d65e" />
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/5f802f3e-1ab4-485d-821f-6e95e47c4b6c" />
+
+
+---
 
