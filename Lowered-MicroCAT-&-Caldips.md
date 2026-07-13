@@ -149,7 +149,7 @@ Mode                 LastWriteTime         Length Name
 -a----        14/06/2024     22:05          71114 4713_cal_dip_data.asc
 ```
 <details>
-<summary><b>Click to show full log...</b></summary>
+<summary><b>Click to show more/less lines...</b></summary>
 
 ```bash
 -a----        14/06/2024     22:05          33995 4713_cal_dip_data.cap
