@@ -108,23 +108,73 @@ Verify that the raw MicroCAT files are named correctly using instrument serial n
 ```bash
 > ls C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\raw\dy174\microcat\
     Directory: C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\raw\dy174\microcat
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
 -a----        14/06/2024     11:05         374555 10517_data.cnv
 -a----        14/06/2024     11:05         211239 10517_data.xml
 -a----        14/06/2024     11:05           3941 10517_data.xmlcon
+```
+<details>
+<summary><b>Click to show full log...</b></summary>
+
+```bash
 -a----        14/06/2024     11:05         374468 10519_data.cnv
 -a----        14/06/2024     11:05         211188 10519_data.xml
 -a----        14/06/2024     11:05           3940 10519_data.xmlcon
+-a----        14/06/2024     11:05         372653 10520_data.cnv
+-a----        14/06/2024     11:05         210165 10520_data.xml
+-a----        14/06/2024     11:05           3939 10520_data.xmlcon
+-a----        14/06/2024     11:05         372626 10545_data.cnv
+-a----        14/06/2024     11:05         210165 10545_data.xml
+-a----        14/06/2024     11:05           3939 10545_data.xmlcon
+-a----        14/06/2024     11:05         372580 10546_data.cnv
+-a----        14/06/2024     11:05         210123 10546_data.xml
+-a----        14/06/2024     11:05           3941 10546_data.xmlcon
+-a----        14/06/2024     11:05         372643 10547_data.cnv
+-a----        14/06/2024     11:05         210154 10547_data.xml
+-a----        14/06/2024     11:05           3939 10547_data.xmlcon
+-a----        14/06/2024     11:05        1053247 10716_data.cnv
+-a----        14/06/2024     11:05         372706 12911_data.cnv
+-a----        14/06/2024     11:05         207948 12911_data.hex
+-a----        14/06/2024     11:05         210214 12911_data.xml
+-a----        14/06/2024     11:05           3939 12911_data.xmlcon
+-a----        14/06/2024     11:05         371947 12999_data.cnv
 -a----        14/06/2024     11:05         960403 3209_data.asc
 -a----        14/06/2024     11:05         960247 3229_data.asc
+-a----        14/06/2024     11:05         955298 3252_data.asc
+-a----        14/06/2024     11:05         955447 3255_data.asc
+-a----        14/06/2024     11:05         955419 3271_data.asc
+-a----        14/06/2024     11:05         955416 3277_data.asc
+-a----        14/06/2024     11:05         955347 3900_data.asc
+-a----        14/06/2024     11:05         956549 3933_data.asc
+-a----        14/06/2024     11:05         956506 4306_data.asc
+-a----        14/06/2024     11:05         955042 4466_data.asc
+-a----        14/06/2024     11:05         955342 5765_data.asc
+-a----        14/06/2024     11:05         955340 5772_data.asc
+-a----        14/06/2024     11:05         955297 5785_data.asc
+-a----        14/06/2024     11:05        1053311 6128_data.cnv
 -a----        14/06/2024     11:05         589171 6128_data.xml
 -a----        14/06/2024     11:05           3178 6128_data.xmlcon
 -a----        14/06/2024     11:05        1052980 6820_data.cnv
 -a----        14/06/2024     11:05         588989 6820_data.xml
 -a----        14/06/2024     11:05           3179 6820_data.xmlcon
-...
+-a----        14/06/2024     11:05        1053320 6821_data.cnv
+-a----        14/06/2024     11:05         589180 6821_data.xml
+-a----        14/06/2024     11:05           3178 6821_data.xmlcon
+-a----        14/06/2024     11:05        1052980 6825_data.cnv
+-a----        14/06/2024     11:05         588989 6825_data.xml
+-a----        14/06/2024     11:05           3179 6825_data.xmlcon
+-a----        14/06/2024     11:05         591432 SBE37SM-RS232_03710716_2024_03_30.hex
+-a----        14/06/2024     11:05         589165 SBE37SM-RS232_03710716_2024_03_30.XML
+-a----        14/06/2024     11:05           3179 SBE37SM-RS232_03710716_2024_03_30.xmlcon
+-a----        14/06/2024     11:05         372419 SBE37SMP-ODO-RS232_03712907_2024_03_31.cnv
+-a----        14/06/2024     11:05         207744 SBE37SMP-ODO-RS232_03712907_2024_03_31.hex
+-a----        14/06/2024     11:05         209983 SBE37SMP-ODO-RS232_03712907_2024_03_31.XML
+-a----        14/06/2024     11:05           3939 SBE37SMP-ODO-RS232_03712907_2024_03_31.xmlcon
+-a----        14/06/2024     11:05         207482 SBE37SMP-ODO-RS232_03712999_2024_03_30.hex
+-a----        14/06/2024     11:05         209720 SBE37SMP-ODO-RS232_03712999_2024_03_30.XML
+-a----        14/06/2024     11:05           3939 SBE37SMP-ODO-RS232_03712999_2024_03_30.xmlcon
 ```
+</details>
+
 
 #### 3. Create the `abh3_15_2022info.dat` metadata file
 Verify the contents of the newly created file via a terminal (Bash or PowerShell):
@@ -143,6 +193,11 @@ MagDeviation         = -3.2
 Columns              = z:instrument:serialnumber
      50      337   6821
      50      375   2034
+```
+<details>
+<summary><b>Click to show full ebh3_15_2022...</b></summary>
+
+```bash
      50      348   1114002
     100      337   6825
     100      375   2035
@@ -167,3 +222,4 @@ Columns              = z:instrument:serialnumber
    1400      337   3252
    1400      335   10546
 ```
+</details>
