@@ -23,6 +23,9 @@ This page describes the first two steps to process moored MicroCATs after recove
   * `<moor_id>info.dat` in the directory `MOORPROC_G.moordatadir/proc/<moor>/`
 * **Data Input Folders:** Ensure input files are stored in the correct data folders as set up in global Matlab variable `MOORPROC_G`. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
   * **Raw MicroCAT:** Ensure the raw moored MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) are stored in the directory `MOORPROC_G.moordatadir/raw/<cruise>/microcat/`. Create this directory if needed. Rename the raw files to `<serialnumber>_data` (e.g., `10519_data.cnv`).
+* **Data Output Folders:** Ensure output folder is created. You have two options:
+  * `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/` or
+  * `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>`
 
 
 ### Placeholder & Variable Definitions
@@ -38,3 +41,30 @@ This page describes the first two steps to process moored MicroCATs after recove
 ---
 
 ## At-Sea - Overview
+
+Moored MicroCAT processing after the mooring recovery is performed by calling two scripts in the MATLAB prompt:
+```matlab
+>> mc_call_2 # stage 1 processing
+>> microcat_raw2use_003_with_ODO # stage 2 processing
+```
+
+>💡 **Tip:** Input and output paths and filenames are set in `moor_inoutpaths.m` under `microcat`.
+
+####  mc_call_2.m
+The scrip mc_call_2.m converts the raw data to RDB formatted file for an entire mooring (stage 1 processing). 
+
+The script `<MOORPROC_G.progdir>/stage1/microcat/mc_call_2.m` loads:
+* The raw MicroCAT data located in `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/` (or `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>/`, either option works)
+* The mooring specific metadata file `<moor>info.dat` located in `<MOORPROC_G.moordatadir>/proc/<moor>/`.
+
+The script writes the output directory and stores raw rodb files `moor_<serialnumber>.raw` and any output from the raw2rodb conversion (`stage1_log_<moor>.log`) in `<MOORPROC_G.moordatadir>/proc/$moor/microcat/`.
+
+####  microcat_raw2use_003_with_ODO.m
+The scrip `microcat_raw2use_003_with_ODO.m` is loading the stage 1 files and generates stage 2 files, with launching and recovery periods removed.
+
+The script writes the output directories and stores:
+* stage 2 field `moor_<serialnumber>.use` in `<MOORPROC_G.moordatadir>/proc/$moor/microcat/` (or `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>/`, either option works). 
+* data overview sheet including basic statistics `stage2_log_<moor>.log` in `<MOORPROC_G.moordatadir>/proc/$moor/microcat/`.
+* summary plots, including 2-day low-pass plots in `<MOORPROC_G.reportdir>/datareports/figs/stage2/`. 
+
+> 💡 **Tip:** Before running, check that the deployment time and recovery time are accurate in the corresponding $<MOORPROC_G.moordatadir>/proc/<moor>/<moor>info.dat file.
