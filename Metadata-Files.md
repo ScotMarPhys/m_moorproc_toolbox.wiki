@@ -123,8 +123,29 @@ Columns 	= z:instrument:serialnumber
 
 </details>
 
+### 3. Current meter list of filenames
+A text file containing the serial numbers of the Nortek Aquadopps on the mooring and the filenames containing the data has to be created.
 
-### 📐 3. Acoustic Triangulation Files
+* **Directory Path:** two options - `<moordatadir>/raw/<cruise>/nor/` or `<moordatadir>/raw/<cruise>/nortek/`
+* **Filename Pattern:** `<moor>_filenames.txt` (e.g., `rteb1_03_2016_filenames.txt`)
+* **Action required:** Created a new file for each recovered mooring
+
+<details>
+<summary><b>Click here to see an example rteb1_07_2022_filenames.txt file</b></summary>
+
+```txt
+11034 11034_data.dat
+6242 6242_data.dat
+6273 6273_data.dat
+8364 8364_data.dat
+9822 9822_data.dat
+9853 9853_data.dat
+```
+
+</details>
+
+
+### 📐 4. Acoustic Triangulation Files
 
 When resolving the exact landing positions of a mooring on the seafloor, two text-based input files must be added to your dedicated reporting folder. See help of [`/code/ops/triangulation/Anchor_seabed_triang.m`](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/feature/pre_dy214_yk_improvements/code/ops/triangulation/Anchor_seabed_triang.m) for more information.
 
