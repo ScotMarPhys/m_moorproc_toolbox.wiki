@@ -38,7 +38,7 @@ This page describes the steps to process lowered MicroCATs at sea prior to deplo
 | Variable | Description | Example / Usage |
 | :--- | :--- | :--- |
 | `<cast_number>` | The numerical identifier of the specific CTD calibration dip cast. | If CTD cast 2 was the calibration dip, this is `2`. |
-| `<cruise>` | The identifier code for the specific research cruise. | `JR238` or `DY181` |
+| `<cruise>` | The identifier code for the specific research cruise. | `jr238` or `dy181` |
 | `<serialnumber>` | The unique factory serial number of the instrument. | e.g., `371234` |
 
 ---
