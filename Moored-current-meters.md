@@ -39,16 +39,15 @@ Both steps are called within one wrapper function.
 | `<deployment_period>` | Specific iteration number for an individual mooring site. | Format: `07` (7th deployment) |
 | `<moor>` | Unique identifier string combining mooring name, period, and year. | `<moor_name>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
 | `<cruise>` | The identifier code for the specific research cruise. | `jr238` or `dy181` |
-| `<serialnumber>` | The unique factory serial number of the instrument. | e.g., `11024_` |
+| `<serialnumber>` | The unique factory serial number of the instrument. | e.g., `11024` |
 
 ---
 
 ## At-Sea - Overview
 
-Moored MicroCAT processing after the mooring recovery is performed by calling two scripts in the MATLAB prompt:
+Moored current meter processing after the mooring recovery is performed by calling one script in the MATLAB prompt:
 ```matlab
->> mc_call_2 # stage 1 processing
->> microcat_raw2use_003_with_ODO # stage 2 processing
+>> process_nors # stage 1 and 2 processing
 ```
 
 >💡 **Tip:** Input and output paths and filenames are set in `moor_inoutpaths.m` under `microcat`.
