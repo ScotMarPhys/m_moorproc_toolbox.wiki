@@ -1,10 +1,5 @@
 # Moored MicroCAT
 
-```diff
-TODO
-- This page is in progress - revise from "Lowered MicroCAT..." to "Moored MicroCAT"
-```
-
 Processing of moored MicroCATs after recovery at sea allows you to have a first look at the performance of the instruments and data quality and prepare the data for delayed time processing.
 
 This page describes the first two steps to process moored MicroCATs after recovery:
