@@ -56,7 +56,7 @@ The script `<MOORPROC_G.progdir>/stage1/microcat/mc_call_2.m` loads:
 * The raw MicroCAT data located in `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/` (or `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>/`, either option works)
 * The mooring specific metadata file `<moor>info.dat` located in `<MOORPROC_G.moordatadir>/proc/<moor>/`.
 
-The script automatically creates and writes the output directory and stores raw rodb files `moor_<serialnumber>.raw` and any output from the raw2rodb conversion (`stage1_log_<moor>.log`) in `<MOORPROC_G.moordatadir>/proc/$moor/microcat/<moor>/`.
+The script automatically creates and writes the output directory `<MOORPROC_G.moordatadir>/proc/<moor>/microcat/` and stores raw rodb files `moor_<serialnumber>.raw` and any output from the raw2rodb conversion in `stage1_log_<moor>.log`.
 
 The script displays a temporary figure of all instrument variables for a quick review. The figure is not saved.
 
@@ -70,7 +70,7 @@ The script `microcat_raw2use_003_with_ODO.m` undertakes the following processing
 
 
 The script creates and writes the output directories and stores:
-* Stage 2 field `moor_<serialnumber>.use` and a summery of processing steps `stage2_log_<moor>.log` in `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>/`.
+* Stage 2 field `moor_<serialnumber>.use` and a summery of processing steps `stage2_log_<moor>.log` in `<MOORPROC_G.moordatadir>/proc/<moor>/microcat/`.
 * Summary plots, including 2-day low-pass plots in `<MOORPROC_G.reportdir>/datareports/figs/stage2/`. 
 
 > 💡 **Tip:** Before running, check that the deployment time and recovery time are accurate in the corresponding `<moor>info.dat` file.
@@ -292,8 +292,8 @@ Example figure for ODO:
 
 ---
 
-#### 5. Stage 2 processing
-Before running `microcat_raw2use_003_with_ODO`, ensure that the deployment and recovery times in `ebh3_15_2022info.dat` are accurate, based on the information gained from stage 1 processing. Call `microcat_raw2use_003_with_ODO` in MATLAB and follow the instructions in the prompt.
+#### 5. Stage 2 Processing
+Before running `microcat_raw2use_003_with_ODO`, ensure that the deployment and recovery times in `ebh3_15_2022info.dat` are accurate, based on the information gained from Stage 1 processing. Call `microcat_raw2use_003_with_ODO` in MATLAB and follow the instructions in the prompt.
 
 ```matlab
 >> microcat_raw2use_003_with_ODO
@@ -323,19 +323,24 @@ standard deviation =1.1514
 loop: 3;  spikes: 4
 ```
 
-Again, all input and output files are shown with full paths, including individual processing steps for each instrument.
+Input and output files are displayed with full paths, detailing the individual processing steps executed for each instrument.
 
-This routine runs an automatic despiking algorithm. If spikes are identified for a variable, the script will generate a plot highlighting the marked spikes:
+This routine runs an automatic despiking algorithm. If any spikes are identified for a variable, the script will generate a plot highlighting the marked spikes:
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/ab12964d-e00c-44d6-8244-93d09497eb76" />
 
-The routine will also create a summary plot showing all data for visual verification and potential manual despiking. Zoom in to identify if manual despiking is nedded. 
+The routine will also create a summary plot showing all data variables for visual verification.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/439dbc1d-9574-4881-b822-095235b53de9" />
 
+Spikes are easily identified and usually consist of a single data point. Always zoom in to verify before editing. For instance, what looks like a spike in \(t\) and \(c\) around day 680 in the full view is shown to be valid data once zoomed in:
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/8383c3a4-84eb-4fb2-9c80-896c9a2573f4" />
+
+
 ---
-#### Option 0: no manual despiking
-If no despiking is needed, select option 0 and continue with next instrument
+#### Option 0: No Manual Despiking
+If no manual despiking is required, select option `0` and continue to the next instrument.
 
 ```matlab
 Manual editing for plotting required? 0=no, 1=yes: 0
@@ -346,14 +351,14 @@ pause (press any key to continue)
 ```
 
 ---
-#### Option 1: manual despiking
-If you want to apply manual despiking, select option 1, and follow instructions from prompt.
+#### Option 1: Manual Despiking
+To apply manual despiking, select option `1` and follow the prompt instructions.
 
-**Example**: For this instrument I want to despike conductivity manually (the spike between 100 and 200 days):
+**Example**: In this instrument, we want to manually remove a conductivity spike located between 100 and 200 days:
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/880df8cd-bac8-40ff-a9e6-77e05cbbfd94" />
 
-I select option 1 and zoom in a bit on the spike:
+Select option `1` and zoom in on the target spike:
 ```matlab
 Manual editing for plotting required? 0=no, 1=yes: 1
 use figure buttons to zoom then type z to zoom all to current xlims, or enter to skip  z
@@ -361,7 +366,7 @@ which variable do you want to edit (1 = p,2 = t,3 = c or enter to stop editing)?
 ```
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/d4f5f2bf-bb3e-4648-9dbf-6ba806b15869" />
 
-The zoom clearly shows a spike in conductivity I want to remove. So I select option 3
+The zoom clearly shows a spike in conductivity \(c\) to be removed. Select option `3`:
 ```matlab
 which variable do you want to edit (1 = p,2 = t,3 = c or enter to stop editing)? 3
  Manually select data on subplot 3 (from top) using data brushing tool 
@@ -370,11 +375,11 @@ which variable do you want to edit (1 = p,2 = t,3 = c or enter to stop editing)?
  ...To select more than one period, hold shift and select the other periods.
 ```
 
-I follow the instruction from the prompt to mark my spike.
+Follow the prompt instructions to mark the spike using MATLAB's data brushing tool.
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/87525bcf-e0f7-4edc-a367-5f1b1d1dcd2d" />
 
-Once I exported the variable "brushedData", I press enter and the figure gets updated with the selection:
+Once the variable `brushedData` has been exported to the workspace, press enter. The figure will update to show the cleaned data selection:
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/011892f3-0f52-46e8-b3b7-d459bd972ff5" />
 
@@ -382,10 +387,10 @@ Once I exported the variable "brushedData", I press enter and the figure gets up
 Variables have been created in the base workspace.
 Make more edits?  0=no, 1=yes:  
 ```
-I do not want to make more edits and select 0
+If no further edits are required, select `0` and follow the remaining prompts to proceed to the next instrument.
 
 ```matlab
-0
+Make more edits?  0=no, 1=yes:  0
  fill time gaps  with dummy
  write output to logfile
 writing data to C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\microcat\ebh3_15_2022_6825.use
@@ -393,14 +398,12 @@ pause (press any key to continue)
 ```
 
 ---
-A summary stage 2 log listing the processing steps and whether manual despiking was applied will be saved in the processed data directory.
+A summary Stage 2 log file, listing the processing steps and whether manual despiking was applied, is saved directly to the processed data directory:
+`<MOORPROC_G.moordatadir>/proc/<moor>/microcat/`
 
-Final figures showing the despiked raw and 2-day low-pass filtered data which will be saved as .png and .fig in `<MOORPROC_G.reportdir>/datareports/figs/stage2/` for reference:
+Final figures showcasing the despiked raw data alongside 2-day low-pass filtered data will be saved as `.png` and `.fig` files for future reference in:
+`<MOORPROC_G.reportdir>/datareports/figs/stage2/`
 
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/04fabdfb-b0f5-4c48-8e20-93a64a88d65e" />
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/feb42ab9-3382-45d7-a50f-e9ee6cd7755a" />
 
-<img width="1000" alt="image" src="https://github.com/user-attachments/assets/5f802f3e-1ab4-485d-821f-6e95e47c4b6c" />
-
-
----
-
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/c68c68e4-0961-4fde-bce8-4f917c01c9c9" />
