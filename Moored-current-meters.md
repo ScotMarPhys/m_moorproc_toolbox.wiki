@@ -28,7 +28,7 @@ Both steps are called within one wrapper function.
 * **Data Input Folders:** Ensure input files are stored in the correct data folders as set up in global Matlab variable `MOORPROC_G`. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
   * **Raw Nortek Aquadopp data:** Ensure the raw moored current meter files (`.dat`, `.aqd` and `.hdr` ) are stored in the correct input directory:
       * You have two options `MOORPROC_G.moordatadir/raw/<cruise>/nor/` or `MOORPROC_G.moordatadir/raw/<cruise>/nortek/`. Create this directory if needed. 
-      * Rename the raw files to `<serialnumber>_data` (e.g., `10519_data.aqd`).
+      * Rename the raw files to `<serialnumber>_data` (e.g., `11024_data.aqd`).
 
 ---
 ### Placeholder & Variable Definitions
@@ -38,8 +38,8 @@ Both steps are called within one wrapper function.
 |`<moor_name>` | Name of mooring site | e.g., `rteb1` |
 | `<deployment_period>` | Specific iteration number for an individual mooring site. | Format: `07` (7th deployment) |
 | `<moor>` | Unique identifier string combining mooring name, period, and year. | `<moor_name>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
-| `<cruise>` | The identifier code for the specific research cruise. | `JR238` or `DY181` |
-| `<serialnumber>` | The unique factory serial number of the instrument. | e.g., `371234` |
+| `<cruise>` | The identifier code for the specific research cruise. | `jr238` or `dy181` |
+| `<serialnumber>` | The unique factory serial number of the instrument. | e.g., `11024_` |
 
 ---
 
