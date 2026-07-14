@@ -8,7 +8,7 @@ TODO
 Processing of moored MicroCATs after recovery at sea allows you to have a first look at the performance of the instruments and data quality and prepare the data for delayed time processing.
 
 This page describes the first two steps to process moored MicroCATs after recovery:
-* Stage 1: Conversion from instrument format to standard Rapid Data Base (RDB) format
+* Stage 1: Conversion from instrument format to standard rodb format
 * Stage 2: Trimming of data record, basic statistics and summary plots
 
 > 💡 **Tip:** To track your progress, all at-sea moored sensor processing steps are listed in the `<cruise>_m_moorproc.docx` logsheet. You can download a blank template in [/Documents/logsheets_blank/](https://github.com/ScotMarPhys/m_moorproc_toolbox/blob/feature/pre_dy214_yk_improvements/Documents/logsheets_blank/). **Do not edit the file directly in the repository;** create a copy on your local machine or cruise folder before editing.
@@ -22,10 +22,9 @@ This page describes the first two steps to process moored MicroCATs after recove
 * **Metadata:** Ensure all metadata `info.dat` files are correctly created as described [here](Metadata-Files). The following file must be created:
   * `<moor_id>info.dat` in the directory `MOORPROC_G.moordatadir/proc/<moor>/`
 * **Data Input Folders:** Ensure input files are stored in the correct data folders as set up in global Matlab variable `MOORPROC_G`. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
-  * **Raw MicroCAT:** Ensure the raw moored MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) are stored in the directory `MOORPROC_G.moordatadir/raw/<cruise>/microcat/`. Create this directory if needed. Rename the raw files to `<serialnumber>_data` (e.g., `10519_data.cnv`).
-* **Data Output Folders:** Ensure output folder is created. You have two options:
-  * `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/` or
-  * `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>`
+  * **Raw MicroCAT:** Ensure the raw moored MicroCAT files (`.hex`, `.cnv`, `.xml`, `.xmlcon`, etc.) are stored in the correct input directory:
+      * You have two options `MOORPROC_G.moordatadir/raw/<cruise>/microcat/` or `MOORPROC_G.moordatadir/raw/<cruise>/microcat/<moor>`. Create this directory if needed. 
+      * Rename the raw files to `<serialnumber>_data` (e.g., `10519_data.cnv`).
 
 ---
 ### Placeholder & Variable Definitions
@@ -57,17 +56,22 @@ The script `<MOORPROC_G.progdir>/stage1/microcat/mc_call_2.m` loads:
 * The raw MicroCAT data located in `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/` (or `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>/`, either option works)
 * The mooring specific metadata file `<moor>info.dat` located in `<MOORPROC_G.moordatadir>/proc/<moor>/`.
 
-The script writes the output directory and stores 
-* raw rodb files `moor_<serialnumber>.raw` and any output from the raw2rodb conversion (`stage1_log_<moor>.log`) in `<MOORPROC_G.moordatadir>/proc/$moor/microcat/`.
-* plots for each instrument `` in 
+The script automatically creates and writes the output directory and stores raw rodb files `moor_<serialnumber>.raw` and any output from the raw2rodb conversion (`stage1_log_<moor>.log`) in `<MOORPROC_G.moordatadir>/proc/$moor/microcat/<moor>/`.
+
+The script displays a temporary figure of all instrument variables for a quick review. The figure is not saved.
 
 ####  microcat_raw2use_003_with_ODO.m
-The scrip `microcat_raw2use_003_with_ODO.m` is loading the stage 1 files and generates stage 2 files, with launching and recovery periods removed.
+The script `microcat_raw2use_003_with_ODO.m` undertakes the following processing steps:
+* **Trimming:** Removes launch and recovery periods.
+* **Cleaning:** Despikes data and populates time gaps with dummy values.
+* **Exporting:** Saves output to an RODB file.
 
-The script writes the output directories and stores:
-* stage 2 field `moor_<serialnumber>.use` in `<MOORPROC_G.moordatadir>/proc/$moor/microcat/` (or `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>/`, either option works). 
-* data overview sheet including basic statistics `stage2_log_<moor>.log` in `<MOORPROC_G.moordatadir>/proc/$moor/microcat/`.
-* summary plots, including 2-day low-pass plots in `<MOORPROC_G.reportdir>/datareports/figs/stage2/`. 
+>*Note: Manual despiking can optionally be applied.*
+
+
+The script creates and writes the output directories and stores:
+* Stage 2 field `moor_<serialnumber>.use` and a summery of processing steps `stage2_log_<moor>.log` in `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>/`.
+* Summary plots, including 2-day low-pass plots in `<MOORPROC_G.reportdir>/datareports/figs/stage2/`. 
 
 > 💡 **Tip:** Before running, check that the deployment time and recovery time are accurate in the corresponding `<moor>info.dat` file.
 
@@ -81,7 +85,7 @@ The script writes the output directories and stores:
 ---
 
 #### 1. Start MATLAB and set up the toolbox
-You should see the following prombt text (directory path may differs) if Matlab is correctly set up:
+You should see the following prompt text (directory path may differs) if Matlab is correctly set up:
 ```matlab
 >> osnap_atsea_startupfile
 start year of this cruise?   2024
@@ -270,7 +274,7 @@ The prompt will show the full input and output data paths to ensure you are proc
 For each instrument, the script generates a raw data plot for visual inspection:
 * Use this to get a first idea of the data quality and note down any comments on your logsheet. 
 * Check that the deployment and recovery periods set in `ebh3_15_2022info.dat` are consistent with the pressure data (adjust if needed).
-* Warnings might occur, such as: `W A R N I N G: Record already ends before end of mooring deployment period: Recorded time could be wrong!!`. If you have already checked your deployment/recovery times, this might indicate that the instrument ran out of battery before recovery or that another issue occurred which requires further investigation.
+* Warnings might occur, such as: `W A R N I N G: Record already ends before end of mooring deployment period: Recorded time could be wrong!!`. If you have already checked your deployment/recovery times, this might indicate that the instrument record time was set incorrectly, it ran out of battery before recovery or that another issue occurred which requires further investigation.
 
 Afterward, click inside the MATLAB command window to make it active and press any key to continue with the next MicroCAT RODB conversion.
 
@@ -317,11 +321,6 @@ standard deviation =1.1514
 loop: 2;  spikes: 4
 standard deviation =1.1514
 loop: 3;  spikes: 4
-Manual editing for plotting required? 0=no, 1=yes: 0
- fill time gaps  with dummy
- write output to logfile
-writing data to C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\microcat\ebh3_15_2022_6821.use
-pause (press any key to continue)
 ```
 
 Again, all input and output files are shown with full paths, including individual processing steps for each instrument.
@@ -330,10 +329,70 @@ This routine runs an automatic despiking algorithm. If spikes are identified for
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/ab12964d-e00c-44d6-8244-93d09497eb76" />
 
-The routine will also create a summary plot showing all data for visual verification and potential manual despiking. 
+The routine will also create a summary plot showing all data for visual verification and potential manual despiking. Zoom in to identify if manual despiking is nedded. 
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/439dbc1d-9574-4881-b822-095235b53de9" />
 
+---
+#### Option 0: no manual despiking
+If no despiking is needed, select option 0 and continue with next instrument
+
+```matlab
+Manual editing for plotting required? 0=no, 1=yes: 0
+ fill time gaps  with dummy
+ write output to logfile
+writing data to C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\microcat\ebh3_15_2022_6821.use
+pause (press any key to continue)
+```
+
+---
+#### Option 1: manual despiking
+If you want to apply manual despiking, select option 1, and follow instructions from prompt.
+
+**Example**: For this instrument I want to despike conductivity manually (the spike between 100 and 200 days):
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/880df8cd-bac8-40ff-a9e6-77e05cbbfd94" />
+
+I select option 1 and zoom in a bit on the spike:
+```matlab
+Manual editing for plotting required? 0=no, 1=yes: 1
+use figure buttons to zoom then type z to zoom all to current xlims, or enter to skip  z
+which variable do you want to edit (1 = p,2 = t,3 = c or enter to stop editing)?
+```
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/d4f5f2bf-bb3e-4648-9dbf-6ba806b15869" />
+
+The zoom clearly shows a spike in conductivity I want to remove. So I select option 3
+```matlab
+which variable do you want to edit (1 = p,2 = t,3 = c or enter to stop editing)? 3
+ Manually select data on subplot 3 (from top) using data brushing tool 
+...and create variable "brushedData" from bad data. 
+ ...Need to right-click after data selection and *export brushed* as "brushedData".
+ ...To select more than one period, hold shift and select the other periods.
+```
+
+I follow the instruction from the prompt to mark my spike.
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/87525bcf-e0f7-4edc-a367-5f1b1d1dcd2d" />
+
+Once I exported the variable "brushedData", I press enter and the figure gets updated with the selection:
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/011892f3-0f52-46e8-b3b7-d459bd972ff5" />
+
+```matlab
+Variables have been created in the base workspace.
+Make more edits?  0=no, 1=yes:  
+```
+I do not want to make more edits and select 0
+
+```matlab
+0
+ fill time gaps  with dummy
+ write output to logfile
+writing data to C:\Users\sa07kb\Projects\Moor_Data_Proc\projects\osnap\moorings\proc\ebh3_15_2022\microcat\ebh3_15_2022_6825.use
+pause (press any key to continue)
+```
+
+---
 A summary stage 2 log listing the processing steps and whether manual despiking was applied will be saved in the processed data directory.
 
 Final figures showing the despiked raw and 2-day low-pass filtered data which will be saved as .png and .fig in `<MOORPROC_G.reportdir>/datareports/figs/stage2/` for reference:
