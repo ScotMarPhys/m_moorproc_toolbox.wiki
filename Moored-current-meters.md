@@ -23,8 +23,18 @@ Both steps are called within one wrapper function.
 ## Preparations
 
 * **Software Environment:** Ensure Matlab is open and set up. All relevant toolboxes should be added to your paths, and you should have a global variable `MOORPROC_G` containing all relevant directory information. To set Matlab up, follow the instructions [here](At-Home-&-Local-Setup).
-* **Metadata:** Ensure all metadata `info.dat` files are correctly created as described [here](Metadata-Files). The following file must be created:
-  * `<moor_id>info.dat` in the directory `MOORPROC_G.moordatadir/proc/<moor>/`
+* **Metadata:** Ensure all metadata files are correctly created as described [here](Metadata-Files). The following file must be created:
+  * `<moor>info.dat` in the directory `<MOORPROC_G.moordatadir>/proc/<moor>/`
+  * `<moor>_filenames.txt in directory `<MOORPROC_G.moordatadir>/raw/<cruise>/{nortek,nor}/`
+
+Example of rteb1_07_2022_filenames.txt (at cruise DY181)
+11034 11034_data.dat
+6242 6242_data.dat
+6273 6273_data.dat
+8364 8364_data.dat
+9822 9822_data.dat
+9853 9853_data.dat
+
 * **Data Input Folders:** Ensure input files are stored in the correct data folders as set up in global Matlab variable `MOORPROC_G`. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
   * **Raw Nortek Aquadopp data:** Ensure the raw moored current meter files (`.dat`, `.aqd` and `.hdr` ) are stored in the correct input directory:
       * You have two options `MOORPROC_G.moordatadir/raw/<cruise>/nor/` or `MOORPROC_G.moordatadir/raw/<cruise>/nortek/`. Create this directory if needed. 
@@ -47,13 +57,15 @@ Both steps are called within one wrapper function.
 
 Moored current meter processing after the mooring recovery is performed by calling one script in the MATLAB prompt:
 ```matlab
->> process_nors # stage 1 and 2 processing
+>> process_nors # calls stage 1:nortek2rodb_01 and stage 2:nortek_raw2use_02 processing scripts
 ```
 
->💡 **Tip:** Input and output paths and filenames are set in `moor_inoutpaths.m` under `microcat`.
+>💡 **Tip:** Input and output paths and filenames are set in `moor_inoutpaths.m` under {'nor','nortek'}.
 
-####  mc_call_2.m
-The scrip mc_call_2.m converts the raw data to RDB formatted file for an entire mooring (stage 1 processing) by calling the function `microcat2rodb`. 
+####  process_nors.m
+The script process_nors.m 
+* converts the raw data to RDB formatted file for an entire mooring (stage 1 processing) by calling the function `nortek2rodb_01`
+* 
 
 The script `<MOORPROC_G.progdir>/stage1/microcat/mc_call_2.m` loads:
 * The raw MicroCAT data located in `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/` (or `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>/`, either option works)
