@@ -25,16 +25,7 @@ Both steps are called within one wrapper function.
 * **Software Environment:** Ensure Matlab is open and set up. All relevant toolboxes should be added to your paths, and you should have a global variable `MOORPROC_G` containing all relevant directory information. To set Matlab up, follow the instructions [here](At-Home-&-Local-Setup).
 * **Metadata:** Ensure all metadata files are correctly created as described [here](Metadata-Files). The following file must be created:
   * `<moor>info.dat` in the directory `<MOORPROC_G.moordatadir>/proc/<moor>/`
-  * `<moor>_filenames.txt in directory `<MOORPROC_G.moordatadir>/raw/<cruise>/{nortek,nor}/`
-
-Example of rteb1_07_2022_filenames.txt (at cruise DY181)
-11034 11034_data.dat
-6242 6242_data.dat
-6273 6273_data.dat
-8364 8364_data.dat
-9822 9822_data.dat
-9853 9853_data.dat
-
+  * `<moor>_filenames.txt in directory `<MOORPROC_G.moordatadir>/raw/<cruise>/<datatype>/` where `<datatype>` can be `nor` or `nortek`
 * **Data Input Folders:** Ensure input files are stored in the correct data folders as set up in global Matlab variable `MOORPROC_G`. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
   * **Raw Nortek Aquadopp data:** Ensure the raw moored current meter files (`.dat`, `.aqd` and `.hdr` ) are stored in the correct input directory:
       * You have two options `MOORPROC_G.moordatadir/raw/<cruise>/nor/` or `MOORPROC_G.moordatadir/raw/<cruise>/nortek/`. Create this directory if needed. 
@@ -50,6 +41,7 @@ Example of rteb1_07_2022_filenames.txt (at cruise DY181)
 | `<moor>` | Unique identifier string combining mooring name, period, and year. | `<moor_name>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
 | `<cruise>` | The identifier code for the specific research cruise. | `jr238` or `dy181` |
 | `<serialnumber>` | The unique factory serial number of the instrument. | e.g., `11024` |
+| `<datatype>` | Brand of current meter. For Nortek Auqadopp you have two options | `nor` or `nortek` |
 
 ---
 
