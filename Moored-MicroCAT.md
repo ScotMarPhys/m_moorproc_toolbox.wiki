@@ -29,7 +29,7 @@ This page describes the first two steps to process moored MicroCATs after recove
 |`<moor_name>` | Name of mooring site | e.g., `rteb1` |
 | `<deployment_period>` | Specific iteration number for an individual mooring site. | Format: `07` (7th deployment) |
 | `<moor>` | Unique identifier string combining mooring name, period, and year. | `<moor_name>_<deployment_period>_<year_of_deployment>` (e.g., `rteb1_07_2022`). |
-| `<cruise>` | The identifier code for the specific research cruise. | `JR238` or `DY181` |
+| `<cruise>` | The identifier code for the specific research cruise. | `jr238` or `dy181` |
 | `<serialnumber>` | The unique factory serial number of the instrument. | e.g., `371234` |
 
 ---
