@@ -33,6 +33,7 @@ m_moorproc_toolbox/
 ├── Documents/
 │   ├── Processing_documents/           # Contains processing guides
 │   ├── rapid_widget_lite/              # Contains user guides for rapid_widget_lite
+│   ├── logsheets_blank                 # Blank logsheets for instrument prep, mooring operations and processing
 │   └── exampleofstartupfile.m          # Example MATLAB startup file to auto-setup m_moorproc_toolbox (copy and edit outside git repository)
 ├── metadata/
 │   └── cal_coef/
