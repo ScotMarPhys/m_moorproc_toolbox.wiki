@@ -397,7 +397,7 @@ A summary Stage 2 log file, listing the processing steps and whether manual desp
 `<MOORPROC_G.moordatadir>/proc/<moor>/microcat/`
 
 Final figures showcasing the despiked raw data alongside 2-day low-pass filtered data will be saved as `.png` and `.fig` files for future reference in:
-`<MOORPROC_G.reportdir>/datareports/figs/stage2/`
+`<MOORPROC_G.reportdir>/datareports/figs/<moor>/stage2/microcat/`
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/feb42ab9-3382-45d7-a50f-e9ee6cd7755a" />
 
