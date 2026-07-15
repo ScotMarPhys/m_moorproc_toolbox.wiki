@@ -25,7 +25,7 @@ Both steps are called within one wrapper function.
 * **Software Environment:** Ensure Matlab is open and set up. All relevant toolboxes should be added to your paths, and you should have a global variable `MOORPROC_G` containing all relevant directory information. To set Matlab up, follow the instructions [here](At-Home-&-Local-Setup).
 * **Metadata:** Ensure all metadata files are correctly created as described [here](Metadata-Files). The following file must be created:
   * `<moor>info.dat` in the directory `<MOORPROC_G.moordatadir>/proc/<moor>/`
-  * `<moor>_filenames.txt in directory `<MOORPROC_G.moordatadir>/raw/<cruise>/<datatype>/` where `<datatype>` can be `nor` or `nortek`
+  * `<moor>_filenames.txt` in directory `<MOORPROC_G.moordatadir>/raw/<cruise>/<datatype>/` where `<datatype>` can be `nor` or `nortek`
 * **Data Input Folders:** Ensure input files are stored in the correct data folders as set up in global Matlab variable `MOORPROC_G`. Details about the suggested directory tree can be found [here](Directory-Tree-Standards):
   * **Raw Nortek Aquadopp data:** Ensure the raw moored current meter files (`.dat`, `.aqd` and `.hdr` ) are stored in the correct input directory:
       * You have two options `MOORPROC_G.moordatadir/raw/<cruise>/nor/` or `MOORPROC_G.moordatadir/raw/<cruise>/nortek/`. Create this directory if needed. 
@@ -56,29 +56,23 @@ Moored current meter processing after the mooring recovery is performed by calli
 
 ####  process_nors.m
 The script process_nors.m 
-* converts the raw data to RDB formatted file for an entire mooring (stage 1 processing) by calling the function `nortek2rodb_01`
-* 
+* calls the function `nortek2rodb_01` to perform stage 1 processing
+* calls the function `nortek_raw2use_02` to perform stage 2 processing
 
-The script `<MOORPROC_G.progdir>/stage1/microcat/mc_call_2.m` loads:
-* The raw MicroCAT data located in `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/` (or `<MOORPROC_G.moordatadir>/raw/<cruise>/microcat/<moor>/`, either option works)
-* The mooring specific metadata file `<moor>info.dat` located in `<MOORPROC_G.moordatadir>/proc/<moor>/`.
+The script `<MOORPROC_G.progdir>/stage1/nor/nortek2rodb_01.m` loads:
+* The raw Nortek data located in `<MOORPROC_G.moordatadir>/raw/<cruise>/<datatype>/`
+* The mooring specific metadata file `<moor>_filenames.txt` containing the serial numbers and Nortek raw file names located in the same directory as the raw data.
 
-The script automatically creates and writes the output directory `<MOORPROC_G.moordatadir>/proc/<moor>/microcat/` and stores raw rodb files `moor_<serialnumber>.raw` and any output from the raw2rodb conversion in `stage1_log_<moor>.log`.
+The script automatically creates and writes the output directory `<MOORPROC_G.moordatadir>/proc/<moor>/<datatype>/` and stores raw rodb files `moor_<serialnumber>.raw` and any output from the raw2rodb conversion in `<moor>_Nortek_stage1.log`.
 
-The script displays a temporary figure of all instrument variables for a quick review. The figure is not saved.
-
-####  microcat_raw2use_003_with_ODO.m
-The script `microcat_raw2use_003_with_ODO.m` undertakes the following processing steps:
+####  nortek_raw2use_02.m
+The script `<MOORPROC_G.progdir>/stage2/nor/`nortek_raw2use_02.m` undertakes the following processing steps:
 * **Trimming:** Removes launch and recovery periods.
-* **Cleaning:** Despikes data and populates time gaps with dummy values.
-* **Exporting:** Saves output to an RODB file.
-
->*Note: Manual despiking can optionally be applied.*
-
+* **Exporting:** Saves output to an rodb use file.
 
 The script creates and writes the output directories and stores:
-* Stage 2 field `moor_<serialnumber>.use` and a summery of processing steps `stage2_log_<moor>.log` in `<MOORPROC_G.moordatadir>/proc/<moor>/microcat/`.
-* Summary plots, including 2-day low-pass plots in `<MOORPROC_G.reportdir>/datareports/figs/stage2/`. 
+* Stage 2 field `moor_<serialnumber>.use` and a summary of processing steps `<moor>_Nortek_stage2.log` in `<MOORPROC_G.moordatadir>/proc/<moor>/microcat/`.
+* Summary plots, including 2-day low-pass plots in `<MOORPROC_G.reportdir>/datareports/figs/<moor>/stage2/<datatype>`. 
 
 > 💡 **Tip:** Before running, check that the deployment time and recovery time are accurate in the corresponding `<moor>info.dat` file.
 
