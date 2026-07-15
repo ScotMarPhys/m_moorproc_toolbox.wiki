@@ -90,7 +90,8 @@ projects/
 │               │   │   └── microcat_check_cast_<cast>_plot  # Stage 2 plots
 │               │   └── <moor>/             # Instrument plots mapped by mooring deployment name
 │               ├── stats/
-│                   └── microcat_check<cast>.log
+│               │   └── caldip/
+│               │       └── microcat_check<cast>.log
 │               └── moor_positions/           # Needed for trilateration (/code/ops/triangulation/Anchor_seabed_triang.m)
 │                   ├── targets_<cruise>.txt  # [OPTIONAL INPUT] Target lat/lon as decimal degree N/E, format: {moor} {lat} {lon}
 │                   ├── <moor>_times.txt      # [MANDATORY INPUT] Format: YYYY MM DD HH MM SS range depth
