@@ -66,7 +66,7 @@ The script `microcat_raw2use_003_with_ODO.m` undertakes the following processing
 
 The script creates and writes the output directories and stores:
 * Stage 2 field `moor_<serialnumber>.use` and a summery of processing steps `stage2_log_<moor>.log` in `<MOORPROC_G.moordatadir>/proc/<moor>/microcat/`.
-* Summary plots, including 2-day low-pass plots in `<MOORPROC_G.reportdir>/datareports/figs/stage2/`. 
+* Summary plots, including 2-day low-pass plots in `<MOORPROC_G.reportdir>/datareports/figs/<moor>/stage2/microcat/`. 
 
 > 💡 **Tip:** Before running, check that the deployment time and recovery time are accurate in the corresponding `<moor>info.dat` file.
 
