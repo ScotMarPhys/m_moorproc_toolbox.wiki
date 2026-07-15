@@ -1,7 +1,7 @@
 # Moored current meters
 
 ```diff
-- This page is work in progress - rewrite from moored microcats to moored current meter processing
+- This page is work in progress - add practical example
 ```
 
 Processing of moored Nortek Aquadopps (current meters) after recovery at sea allows you to have a first look at the performance of the instruments and data quality and prepare the data for delayed time processing.
