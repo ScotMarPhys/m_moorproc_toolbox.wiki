@@ -66,12 +66,12 @@ The script `<MOORPROC_G.progdir>/stage1/nor/nortek2rodb_01.m` loads:
 The script automatically creates and writes the output directory `<MOORPROC_G.moordatadir>/proc/<moor>/<datatype>/` and stores raw rodb files `moor_<serialnumber>.raw` and any output from the raw2rodb conversion in `<moor>_Nortek_stage1.log`.
 
 ####  nortek_raw2use_02.m
-The script `<MOORPROC_G.progdir>/stage2/nor/`nortek_raw2use_02.m` undertakes the following processing steps:
+The script `<MOORPROC_G.progdir>/stage2/nortek`nortek_raw2use_02.m` undertakes the following processing steps:
 * **Trimming:** Removes launch and recovery periods.
 * **Exporting:** Saves output to an rodb use file.
 
 The script creates and writes the output directories and stores:
-* Stage 2 field `moor_<serialnumber>.use` and a summary of processing steps `<moor>_Nortek_stage2.log` in `<MOORPROC_G.moordatadir>/proc/<moor>/microcat/`.
+* Stage 2 field `moor_<serialnumber>.use` and a summary of processing steps `<moor>_Nortek_stage2.log` in `<MOORPROC_G.moordatadir>/proc/<moor>/<datatype>/`.
 * Summary plots, including 2-day low-pass plots in `<MOORPROC_G.reportdir>/datareports/figs/<moor>/stage2/<datatype>`. 
 
 > 💡 **Tip:** Before running, check that the deployment time and recovery time are accurate in the corresponding `<moor>info.dat` file.
