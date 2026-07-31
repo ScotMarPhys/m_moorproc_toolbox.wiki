@@ -228,13 +228,18 @@ This execution loop automatically exports 4 separate plots for standard MicroCAT
 
 <img width="1000" alt="Figures created by m_call_caldip" src="https://github.com/user-attachments/assets/a8aabd1e-949e-4f3a-ad4f-4f4311ec5051" />
 
-Isolate specific diagnostic windows for depth, conductivity, and temperature to evaluate instrument stability at its targeted installation depth. The visualization below focuses on a calibration hold at 1500m, which maps to the proposed 1600m installation position for instrument `6829` (represented by the dashed pink line). 
+Isolate specific diagnostic windows 
+* for pressure to evaluate instrument stability at its targeted installation depth 
+* for conductivity, and temperature at the deepest stop (or were a no temperature and salinity gradient exist)
+* use the end of a caldip stop to assess instrument performance after the MicroCATS have had a chance to equilibrate (>5 min).
+
+<!-- The visualization below focuses on a calibration hold at 1500m, which maps to the proposed 1600m installation position for instrument `6829` (represented by the dashed pink line). 
 
 Solid black lines represent the primary and secondary shipboard CTD sensors. The dashed grey boundaries construct the operational envelope required to satisfy core data accuracy metrics.
 
 <img width="1000" alt="Caldip results zoomed in to 1500m" src="https://github.com/user-attachments/assets/f2977151-124d-498b-a425-cee4e98ff9cd" />
 
-In this baseline example for conductivity, instrument `6829` (dashed pink line) deviates significantly from the reference data. The baseline performance metrics for this specific physical package must be cross-checked. If field constraints permit, evaluate alternative sensor holds across different depths to identify a high-performance configuration window (provided structural pressure ratings for cross-swapped modules match up).
+In this baseline example for conductivity, instrument `6829` (dashed pink line) deviates significantly from the reference data. The baseline performance metrics for this specific physical package must be cross-checked. If field constraints permit, evaluate alternative sensor holds across different depths to identify a high-performance configuration window (provided structural pressure ratings for cross-swapped modules match up). -->
 
 #### 7. Run Comprehensive Metric Checks
 To check the overall performance statistics across every paired package, execute `mc_caldip_check` in MATLAB:
@@ -248,7 +253,7 @@ Which CTD oxygen (1 or 2 [or blank to use already-selected primary])?
 
 The command window will print the absolute paths for all data sources tracked by the evaluation script. If your project's primary CTD instrumentation pair isn't automatically selected, confirm the active channel assignment with your shipboard CTD systems lead.
 
-The checking script summarizes variations as clean command text output accompanied by two graphical profiles. These profiles map the mean variations and standard deviations across standard CTD data streams to quantify hardware accuracy.
+The checking script summarises variations as clean command text output accompanied by two graphical profiles. These profiles map the mean variations and standard deviations across standard CTD data streams to quantify hardware accuracy.
 
 ##### Figures
 <img width="800" alt="Caldip metric variance summary figures" src="https://github.com/user-attachments/assets/a352a8be-4507-4f2a-af0e-df74a19b544b" />
@@ -326,6 +331,5 @@ The standard validation criteria for high-quality instrument performance are def
 * **Conductivity Offset:** < 0.015 mS/cm
 * **Pressure Offset:** Variable based on sensor type
 
-On average, instrument `6829` is right at the edge of accepted tolerances for conductivity, but it performs poorly at its designated deployment depth. Ideally, it should be set aside for hardware service. If this is not possible, consider re-allocating it to a target depth where its performance envelope is more stable.
 
-> ⚠️ **Priority Note:** While instrument `6829` is borderline, notice that several other units in this cast (such as `4713` and `5978`) show vastly higher conductivity offsets (up to `0.1052 mS/cm`). If servicing resources or spare instruments are limited at sea, those worse-performing units must be prioritized for swap-out or maintenance ahead of `6829`.
+> ⚠️ **Priority Note:** If servicing resources or spare instruments are limited at sea, worse-performing units must be prioritized for swap-out or maintenance.
