@@ -329,7 +329,7 @@ Number Samples Depth  Test    Dif  St.D.       Dif  St.D.    Dif  St.D.    Dif  
 The standard validation criteria for high-quality instrument performance are defined as:
 * **Temperature Offset:** < 0.01°C 
 * **Conductivity Offset:** < 0.015 mS/cm
-* **Pressure Offset:** Variable based on sensor type
+* **Pressure Offset:** Variable 
 
 
 > ⚠️ **Priority Note:** If servicing resources or spare instruments are limited at sea, worse-performing units must be prioritized for swap-out or maintenance.
